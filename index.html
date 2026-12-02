@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hilaya ❄️ Édition Noël 2026 | Sécurité Discord, VPN & Espace VIP</title>
-    <!-- Tailwind CSS via CDN -->
+    <title>Hilaya ❄️ Édition Spéciale Noël 2026 | Sécurité Discord, VPN & VIP</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Police Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- SDK Officiel PayPal Live + Carte Bancaire (3D Secure inclus) -->
+    <script src="https://www.paypal.com/sdk/js?client-id=BAAKUcH_HNdKgOO0an29YD7ChpWy6e7MvWuddpGKYB68xWgbG4gBtgl_qhlDBJGpV5kimjVtoYJK-PtKqg&currency=EUR&enable-funding=card"></script>
 
     <script>
         tailwind.config = {
@@ -38,6 +40,7 @@
                         'shimmer': 'shimmer 3s linear infinite',
                         'marquee': 'marquee 24s linear infinite',
                         'spin-slow': 'spin 20s linear infinite',
+                        'pop-in': 'popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards',
                     },
                     keyframes: {
                         floatSlow: {
@@ -59,6 +62,10 @@
                         marquee: {
                             '0%': { transform: 'translateX(0%)' },
                             '100%': { transform: 'translateX(-50%)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.85) translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
                         }
                     }
                 }
@@ -67,14 +74,12 @@
     </script>
 
     <style>
-        /* Effet verre dépoli sur le header */
         .glass-nav {
-            background: rgba(3, 6, 16, 0.86);
+            background: rgba(3, 6, 16, 0.88);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
         }
 
-        /* Masquer la barre de défilement horizontale sur mobile */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -83,12 +88,10 @@
             scrollbar-width: none;
         }
 
-        /* Pause du bandeau défilant au survol */
         .marquee-wrapper:hover .animate-marquee {
             animation-play-state: paused;
         }
 
-        /* Animation lettre par lettre du titre */
         .letter-anim {
             display: inline-block;
             opacity: 0;
@@ -102,7 +105,6 @@
             }
         }
 
-        /* Cartes produits interactives */
         .product-card {
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
         }
@@ -111,16 +113,14 @@
             box-shadow: 0 22px 44px -15px rgba(251, 191, 36, 0.18), 0 0 25px -5px rgba(225, 29, 72, 0.15);
         }
 
-        /* Guirlande lumineuse animée */
         .xmas-garland {
             background: linear-gradient(90deg, #e11d48, #fbbf24, #10b981, #38bdf8, #e11d48, #fbbf24);
             background-size: 200% 100%;
             animation: shimmer 3.5s linear infinite;
         }
 
-        /* Symboles flottants réactifs au survol */
         .floating-symbol {
-            transition: transform 0.35s ease, color 0.35s ease, filter 0.35s ease;
+            transition: transform 0.35s ease, filter 0.35s ease;
             pointer-events: auto;
         }
         .floating-symbol:hover {
@@ -128,51 +128,56 @@
             filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.7));
         }
 
-        /* Carte bancaire 3D interactive */
-        .credit-card-visual {
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #4c0519 100%);
-            box-shadow: 0 25px 50px -12px rgba(225, 29, 72, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+        /* Fond clair léger derrière les boutons officiels PayPal/Carte pour une lisibilité parfaite */
+        .paypal-sdk-wrapper {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
         }
     </style>
 </head>
 <body class="bg-hilaya-bg text-slate-100 font-sans antialiased selection:bg-hilaya-ruby selection:text-white overflow-x-hidden min-h-screen flex flex-col relative">
 
-    <!-- Canvas de flocons de neige réalistes en arrière-plan -->
+    <!-- Canvas de neige animée -->
     <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
 
-    <!-- Halos lumineux Noël et symboles flottants interactifs -->
+    <!-- Halos lumineux Noël et symboles flottants -->
     <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-        <!-- Halos Rouge Rubis, Vert Sapin, Or et Bleu Nuit -->
         <div class="absolute top-[-10%] left-[6%] w-[60vw] max-w-2xl h-[380px] bg-rose-600/15 blur-[135px] rounded-full animate-glow-pulse"></div>
         <div class="absolute top-[20%] right-[-8%] w-[55vw] max-w-xl h-[400px] bg-emerald-500/14 blur-[135px] rounded-full"></div>
         <div class="absolute bottom-[-8%] left-[15%] w-[65vw] max-w-2xl h-[360px] bg-sky-500/15 blur-[135px] rounded-full"></div>
         <div class="absolute top-[50%] left-[-6%] w-[45vw] max-w-lg h-[320px] bg-amber-400/12 blur-[125px] rounded-full"></div>
 
-        <!-- Symboles décoratifs flottants (Boucliers, Cadeaux, Flocons, Sapins, Étoiles) -->
-        <div class="hidden sm:block absolute top-28 left-[5%] text-amber-300/25 animate-float-slow floating-symbol cursor-pointer" title="Bouclier Anti-Raid Noël">
+        <!-- Bouclier cybersécurité -->
+        <div class="hidden sm:block absolute top-28 left-[5%] text-amber-300/25 animate-float-slow floating-symbol cursor-pointer" title="Protection Anti-Raid Noël">
             <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
         </div>
 
+        <!-- Cadeau Noël -->
         <div class="hidden sm:block absolute top-40 right-[6%] text-rose-400/25 animate-float-reverse floating-symbol cursor-pointer" title="Cadeaux Noël 2026">
             <svg class="w-11 h-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
             </svg>
         </div>
 
+        <!-- Flocon -->
         <div class="hidden md:block absolute top-[54%] left-[4%] text-sky-300/25 animate-spin-slow floating-symbol cursor-pointer" title="Flocon Hiver">
             <svg class="w-14 h-14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
             </svg>
         </div>
 
-        <div class="hidden md:block absolute top-[60%] right-[5%] text-emerald-400/25 animate-float-slow floating-symbol cursor-pointer" title="Sapin de Noël Sécurisé">
+        <!-- Sapin -->
+        <div class="hidden md:block absolute top-[60%] right-[5%] text-emerald-400/25 animate-float-slow floating-symbol cursor-pointer" title="Sapin Noël">
             <svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L5 12h4l-3 6h12l-3-6h4L12 3zm0 15v3" />
             </svg>
         </div>
 
+        <!-- Étoile -->
         <div class="hidden lg:block absolute bottom-24 left-[14%] text-amber-300/25 animate-float-reverse floating-symbol cursor-pointer" title="Étoile VIP">
             <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
@@ -181,11 +186,10 @@
     </div>
 
     <!-- =================================================================
-         BANDEAU SUPÉRIEUR DÉFILANT EN CONTINU (MARQUEE CODE PROMO NÖEL2026)
+         BANDEAU SUPÉRIEUR DÉFILANT EN CONTINU (CODE PROMO NÖEL2026 -10%)
     ================================================================== -->
     <div class="relative z-40 bg-gradient-to-r from-rose-950 via-slate-950 to-emerald-950 border-b border-amber-400/40 py-2 overflow-hidden">
         <div class="max-w-7xl mx-auto px-3 flex items-center justify-between gap-3">
-            <!-- Texte défilant fluide en boucle -->
             <div class="marquee-wrapper flex-1 overflow-hidden relative">
                 <div class="animate-marquee flex items-center gap-12 whitespace-nowrap w-max text-xs sm:text-sm font-bold">
                     <span class="inline-flex items-center gap-2 text-amber-300">
@@ -193,20 +197,19 @@
                         <span class="text-white">-10 % IMMÉDIATS SUR TOUS LES PACKS AVEC LE CODE</span>
                         <span class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/60 text-amber-300 font-black tracking-wider">NÖEL2026</span>
                     </span>
-                    <span class="text-emerald-300">❄️ 8 PACKS ANTI-RAID, AUDIT, LOGS & VPN WIREGUARD INTÉGRÉ</span>
-                    <span class="text-rose-300">🎁 PAIEMENT PAR CARTE BANCAIRE OU PAYPAL • LIVRAISON RAPIDE PAR E-MAIL</span>
-                    <!-- Duplication pour continuité infinie -->
+                    <span class="text-emerald-300">❄️ PAIEMENT RÉEL PAR CARTE BANCAIRE (3D SECURE REVOLUT / BANQUES) & PAYPAL</span>
+                    <span class="text-rose-300">🎁 LIVRAISON RAPIDE PAR E-MAIL • SÉCURITÉ DISCORD & VPN WIREGUARD</span>
+                    <!-- Duplication fluide -->
                     <span class="inline-flex items-center gap-2 text-amber-300">
                         <span>🎄 OFFRE SPÉCIALE NOËL 2026 :</span>
                         <span class="text-white">-10 % IMMÉDIATS SUR TOUS LES PACKS AVEC LE CODE</span>
                         <span class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/60 text-amber-300 font-black tracking-wider">NÖEL2026</span>
                     </span>
-                    <span class="text-emerald-300">❄️ 8 PACKS ANTI-RAID, AUDIT, LOGS & VPN WIREGUARD INTÉGRÉ</span>
-                    <span class="text-rose-300">🎁 PAIEMENT PAR CARTE BANCAIRE OU PAYPAL • LIVRAISON RAPIDE PAR E-MAIL</span>
+                    <span class="text-emerald-300">❄️ PAIEMENT RÉEL PAR CARTE BANCAIRE (3D SECURE REVOLUT / BANQUES) & PAYPAL</span>
+                    <span class="text-rose-300">🎁 LIVRAISON RAPIDE PAR E-MAIL • SÉCURITÉ DISCORD & VPN WIREGUARD</span>
                 </div>
             </div>
 
-            <!-- Bouton Copier en 1 clic -->
             <button onclick="copyPromoCode()" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shadow-md transition-all active:scale-95">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -218,12 +221,12 @@
     </div>
 
     <!-- =================================================================
-         1. BARRE DE NAVIGATION PRINCIPALE
+         1. EN-TÊTE & NAVIGATION
     ================================================================== -->
     <header class="sticky top-0 z-30 glass-nav border-b border-hilaya-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
             
-            <!-- Logo Hilaya Édition Noël -->
+            <!-- Logo Hilaya -->
             <button onclick="switchTab('boutique')" class="flex items-center gap-3 group text-left focus:outline-none shrink-0">
                 <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-rose-500 via-amber-400 to-emerald-500 p-[1.5px] shadow-lg shadow-rose-500/20 group-hover:scale-105 transition-transform">
                     <div class="w-full h-full bg-hilaya-bg rounded-[10px] flex items-center justify-center">
@@ -241,7 +244,7 @@
                 </div>
             </button>
 
-            <!-- Navigation Desktop par onglets -->
+            <!-- Navigation Desktop -->
             <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-1.5 bg-hilaya-surface/90 p-1.5 rounded-2xl border border-hilaya-border">
                 <button onclick="switchTab('boutique')" data-tab-btn="boutique" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-gradient-to-r from-rose-600/25 to-amber-500/20 text-white border border-amber-400/40">
                     🎁 Boutique & Packs
@@ -250,14 +253,14 @@
                     <span class="text-amber-400">★</span> Espace VIP
                 </button>
                 <button onclick="switchTab('vpn')" data-tab-btn="vpn" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white">
-                    🛡️ Guide VPN Réel
+                    🛡️ Guide VPN
                 </button>
                 <button onclick="switchTab('cgv')" data-tab-btn="cgv" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white">
                     📜 Conditions Générales
                 </button>
             </nav>
 
-            <!-- Actions à droite : Se connecter + Panier -->
+            <!-- Actions à droite : Connexion / Profil + Panier -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <div id="auth-header-area">
                     <button onclick="openAuthModal('login')" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-hilaya-card hover:bg-slate-800 border border-amber-400/35 text-xs sm:text-sm font-bold text-amber-300 transition-all active:scale-95">
@@ -278,7 +281,7 @@
             </div>
         </div>
 
-        <!-- Barre d'onglets Mobile -->
+        <!-- Navigation Mobile -->
         <div class="lg:hidden border-t border-hilaya-border/70 bg-hilaya-surface/95 px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
             <button onclick="switchTab('boutique')" data-tab-btn="boutique" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-rose-600/25 to-amber-500/20 text-white border border-amber-400/40">
                 🎁 Boutique & Packs
@@ -287,7 +290,7 @@
                 ★ Espace VIP
             </button>
             <button onclick="switchTab('vpn')" data-tab-btn="vpn" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-300">
-                🛡️ Guide VPN Réel
+                🛡️ Guide VPN
             </button>
             <button onclick="switchTab('cgv')" data-tab-btn="cgv" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all text-slate-300">
                 📜 Conditions
@@ -296,75 +299,74 @@
     </header>
 
     <!-- =================================================================
-         CONTENU PRINCIPAL (4 ONGLETS + VUE DE PAIEMENT PAR CARTE DÉDIÉE)
+         CONTENU PRINCIPAL
     ================================================================== -->
     <main class="flex-1 relative z-20">
 
         <!-- =============================================================
-             ONGLET 1 : BOUTIQUE & PACKS (8 PRODUITS + FILTRES)
+             ONGLET 1 : BOUTIQUE & PACKS (8 PACKS + FILTRES)
         ============================================================== -->
         <section id="view-boutique" class="tab-view block">
-            <!-- Hero Section -->
             <div class="pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
                 <div class="max-w-5xl mx-auto text-center">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/35 text-amber-300 text-xs sm:text-sm font-bold mb-6 animate-float-slow">
-                        <span>🎅 Édition Hiver & Noël 2026</span>
+                        <span>🎅 Édition Spéciale Noël 2026</span>
                         <span class="text-slate-500">•</span>
                         <span class="text-emerald-300">-10 % avec NÖEL2026</span>
                     </div>
 
                     <!-- Titre principal animé lettre par lettre -->
                     <h1 id="animated-hero-title" class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.14] mb-6 min-h-[3.5rem]">
-                        Blindez votre serveur Discord avec Hilaya.
+                        Sécurisez votre communauté avec Hilaya.
                     </h1>
 
                     <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed mb-9">
-                        Packs anti-raid <strong class="text-white">Wick & Sapphire</strong>, permissions blindées, audit post-raid express et <strong class="text-sky-300">VPN WireGuard chiffré</strong> pour toute votre équipe.
+                        Configurations anti-raid <strong class="text-white">Wick & Sapphire</strong>, audit complet de failles et <strong class="text-sky-300">VPN WireGuard haute vitesse</strong>. Réglez directement par carte bancaire (3D Secure) ou PayPal.
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
                         <a href="#grille-packs" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-600 hover:opacity-95 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-rose-600/25 transition-all active:scale-95 flex items-center justify-center gap-2">
-                            <span>🎁 Découvrir les 8 Packs Noël</span>
+                            <span>🎁 Explorer les 8 Packs Noël</span>
                         </a>
                         <button onclick="switchTab('vip')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-hilaya-card hover:bg-slate-800 border border-amber-400/45 text-amber-300 font-bold text-sm sm:text-base transition-all active:scale-95 flex items-center justify-center gap-2">
-                            <span>★ Accéder à l'Espace VIP</span>
+                            <span>★ Découvrir l'Espace VIP</span>
                         </button>
                     </div>
 
-                    <!-- Indicateurs clés -->
+                    <!-- Badges de confiance -->
                     <div class="mt-12 pt-8 border-t border-hilaya-border/70 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto text-center">
                         <div class="p-4 rounded-2xl bg-hilaya-surface/80 border border-hilaya-border hover:border-amber-400/40 transition-colors">
                             <div class="text-lg sm:text-xl font-black text-amber-300">-10 % Noël</div>
                             <div class="text-xs text-slate-400 mt-0.5">Code : NÖEL2026</div>
                         </div>
                         <div class="p-4 rounded-2xl bg-hilaya-surface/80 border border-hilaya-border hover:border-sky-400/40 transition-colors">
-                            <div class="text-lg sm:text-xl font-black text-sky-400">8 Packs Pro</div>
-                            <div class="text-xs text-slate-400 mt-0.5">Configs & Guides</div>
+                            <div class="text-lg sm:text-xl font-black text-sky-400">Carte & 3DS</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Revolut & Banques FR/EU</div>
                         </div>
                         <div class="p-4 rounded-2xl bg-hilaya-surface/80 border border-hilaya-border hover:border-emerald-400/40 transition-colors">
                             <div class="text-lg sm:text-xl font-black text-emerald-400">VPN WireGuard</div>
-                            <div class="text-xs text-slate-400 mt-0.5">Chiffrement Staff</div>
+                            <div class="text-xs text-slate-400 mt-0.5">IP dédiée anti-DDoS</div>
                         </div>
                         <div class="p-4 rounded-2xl bg-hilaya-surface/80 border border-hilaya-border hover:border-rose-400/40 transition-colors">
-                            <div class="text-lg sm:text-xl font-black text-rose-400">Carte & PayPal</div>
-                            <div class="text-xs text-slate-400 mt-0.5">Livraison par E-mail</div>
+                            <div class="text-lg sm:text-xl font-black text-rose-400">Livraison E-mail</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Confirmation instantanée</div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Catalogue des 8 Produits + Filtres par catégorie -->
+            <!-- Catalogue des 8 packs -->
             <div id="grille-packs" class="py-12 sm:py-16 px-4 sm:px-6 bg-hilaya-surface/65 border-t border-hilaya-border">
                 <div class="max-w-7xl mx-auto">
                     <div class="text-center max-w-2xl mx-auto mb-8">
                         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">🎄 Catalogue Complet Noël 2026</span>
-                        <h2 class="text-2xl sm:text-4xl font-black text-white mt-2 mb-3">Choisissez votre protection</h2>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white mt-2 mb-3">Choisissez votre pack</h2>
                         <p class="text-sm sm:text-base text-slate-400">
-                            Entrez le code <strong class="text-amber-300">NÖEL2026</strong> dans votre panier pour appliquer <strong class="text-emerald-400">-10 %</strong> immédiatement.
+                            Utilisez le code <strong class="text-amber-300">NÖEL2026</strong> dans votre panier pour bénéficier de <strong class="text-emerald-400">-10 %</strong> sur toute votre commande.
                         </p>
                     </div>
 
-                    <!-- Barre de filtres : Tout / Sécurité / VPN / Audit -->
+                    <!-- Filtres : Tout / Sécurité / VPN / Audit -->
                     <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
                         <button onclick="filterProducts('all')" data-filter="all" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-rose-600 to-amber-500 text-white shadow-md transition-all">
                             ✨ Tout (8)
@@ -380,7 +382,7 @@
                         </button>
                     </div>
 
-                    <!-- Grille responsive des 8 cartes produits -->
+                    <!-- Grille des 8 cartes produits -->
                     <div id="packs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"></div>
                 </div>
             </div>
@@ -396,141 +398,124 @@
                         <span>★ Club Privilège Hilaya Noël 2026</span>
                     </div>
                     <h1 class="text-3xl sm:text-5xl font-black text-white mb-4">
-                        Rejoignez l'élite <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-emerald-400">Hilaya VIP</span>
+                        Devenez membre <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-emerald-400">Hilaya VIP</span>
                     </h1>
                     <p class="text-sm sm:text-base text-slate-300">
-                        Accédez à toutes nos futures configurations dès leur sortie, profitez d'un support d'urgence 7j/7 et recevez votre badge exclusif.
+                        Profitez d'une protection continue, de configurations VPN privées et d'un accompagnement prioritaire 24/7 pour vos communautés.
                     </p>
                 </div>
 
-                <!-- Avantages VIP -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/25">
-                        <div class="text-2xl mb-2">🎁</div>
-                        <h3 class="font-extrabold text-white text-sm mb-1">Nouveaux Packs Inclus</h3>
-                        <p class="text-xs text-slate-400">Recevez gratuitement toutes les futures configurations anti-raid et mises à jour.</p>
-                    </div>
-                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/25">
+                <!-- 5 Avantages VIP détaillés -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/30">
                         <div class="text-2xl mb-2">⚡</div>
-                        <h3 class="font-extrabold text-white text-sm mb-1">Support Prioritaire 7j/7</h3>
-                        <p class="text-xs text-slate-400">Assistance rapide en cas de tentative de raid ou de problème de permission.</p>
+                        <h3 class="font-extrabold text-white text-sm mb-1">Support 24/7 Prioritaire</h3>
+                        <p class="text-xs text-slate-400">Assistance d'urgence directe en cas de raid, problème de bot ou réglage de permissions.</p>
                     </div>
-                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/25">
+                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/30">
+                        <div class="text-2xl mb-2">🌐</div>
+                        <h3 class="font-extrabold text-white text-sm mb-1">Configs VPN Exclusives</h3>
+                        <p class="text-xs text-slate-400">Accès illimité aux nœuds WireGuard dédiés haute vitesse et sans logs.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/30">
+                        <div class="text-2xl mb-2">🏷️</div>
+                        <h3 class="font-extrabold text-white text-sm mb-1">-20 % Permanents</h3>
+                        <p class="text-xs text-slate-400">Remise exclusive membre VIP valable toute l'année sur tous les packs de la boutique.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/30">
                         <div class="text-2xl mb-2">👑</div>
-                        <h3 class="font-extrabold text-white text-sm mb-1">Badge & Salon Privé</h3>
-                        <p class="text-xs text-slate-400">Rôle VIP distinctif et accès au salon d'entraide privé entre fondateurs.</p>
+                        <h3 class="font-extrabold text-white text-sm mb-1">Badge VIP Officiel</h3>
+                        <p class="text-xs text-slate-400">Rôle distinctif VIP et accès aux salons privés réservés aux fondateurs.</p>
                     </div>
-                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/25">
-                        <div class="text-2xl mb-2">🛡️</div>
-                        <h3 class="font-extrabold text-white text-sm mb-1">Accès Anticipé</h3>
-                        <p class="text-xs text-slate-400">Testez nos nouveaux scripts et guides VPN avant tout le monde.</p>
+                    <div class="p-5 rounded-2xl bg-hilaya-card border border-amber-400/30 sm:col-span-2 lg:col-span-2">
+                        <div class="text-2xl mb-2">🚨</div>
+                        <h3 class="font-extrabold text-white text-sm mb-1">Alertes Failles Discord en Temps Réel</h3>
+                        <p class="text-xs text-slate-400">Soyez prévenu immédiatement dès qu'une nouvelle faille de bot, webhook ou permission est découverte avec le correctif prêt à appliquer.</p>
                     </div>
                 </div>
 
-                <!-- 2 Formules VIP -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="rounded-3xl bg-hilaya-card border border-amber-400/40 p-7 flex flex-col justify-between">
-                        <div>
-                            <span class="px-3 py-1 rounded-lg bg-amber-400/15 text-amber-300 text-xs font-extrabold uppercase">Formule Flexible</span>
-                            <h2 class="text-2xl font-black text-white mt-3">Pass VIP Mensuel</h2>
-                            <div class="mt-3 mb-4 flex items-baseline gap-1.5">
-                                <span class="text-4xl font-black text-white">14,99 €</span>
-                                <span class="text-sm text-slate-400">/ mois</span>
-                            </div>
-                            <p class="text-xs text-emerald-400 font-bold mb-5">13,49 € / mois avec le code NÖEL2026</p>
-                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-6">
-                                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Accès au salon privé & badge VIP</li>
-                                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Support prioritaire 7j/7</li>
-                                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Mises à jour anti-raid en avant-première</li>
-                            </ul>
-                        </div>
-                        <button onclick="addToCart('vip_mensuel')" class="w-full py-3.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition-all active:scale-95">
-                            Ajouter le Pass VIP Mensuel au panier
-                        </button>
+                <!-- Carte d'abonnement VIP Hilaya (12,99 €/mois) -->
+                <div class="max-w-xl mx-auto rounded-3xl bg-gradient-to-br from-hilaya-card via-[#161B33] to-hilaya-surface border-2 border-amber-400 p-7 sm:p-8 shadow-2xl shadow-amber-500/15 relative">
+                    <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950 text-xs font-black uppercase">
+                        ★ Offre VIP Noël
                     </div>
+                    <span class="px-3 py-1 rounded-lg bg-amber-400/15 text-amber-300 text-xs font-extrabold uppercase">Adhésion Privilège</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-3">Abonnement VIP Hilaya</h2>
+                    <div class="mt-3 mb-2 flex items-baseline gap-1.5">
+                        <span class="text-4xl font-black text-white">12,99 €</span>
+                        <span class="text-sm text-slate-400">/ mois</span>
+                    </div>
+                    <p class="text-xs text-emerald-400 font-bold mb-6">11,69 € le 1er mois avec le code promo NÖEL2026 (-10 %)</p>
 
-                    <div class="rounded-3xl bg-gradient-to-br from-hilaya-card via-[#161B33] to-hilaya-surface border-2 border-amber-400 p-7 flex flex-col justify-between shadow-2xl shadow-amber-500/15 relative">
-                        <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950 text-xs font-black uppercase">
-                            🎄 Offre Noël À Vie
-                        </div>
-                        <div>
-                            <span class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-extrabold uppercase">Paiement Unique</span>
-                            <h2 class="text-2xl font-black text-white mt-3">Pass VIP À Vie</h2>
-                            <div class="mt-3 mb-4 flex items-baseline gap-1.5">
-                                <span class="text-4xl font-black text-white">49,99 €</span>
-                                <span class="text-sm text-slate-400">une seule fois</span>
-                            </div>
-                            <p class="text-xs text-emerald-400 font-bold mb-5">44,99 € avec le code NÖEL2026</p>
-                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-6">
-                                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Tous les avantages VIP sans abonnement</li>
-                                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Tous les futurs packs Hilaya offerts à vie</li>
-                                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Audit personnalisé de votre serveur inclus</li>
-                            </ul>
-                        </div>
-                        <button onclick="addToCart('vip_lifetime')" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-600 text-white font-black text-sm shadow-lg transition-all active:scale-95">
-                            Ajouter le Pass VIP À Vie au panier ★
-                        </button>
-                    </div>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200 mb-7">
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Support 24/7 prioritaire</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Configs VPN WireGuard exclusives</li>
+                        <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> -20 % permanents + Badge VIP + Alertes failles Discord</li>
+                    </ul>
+
+                    <button onclick="addToCart('vip_hilaya')" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-600 hover:opacity-95 text-white font-black text-sm sm:text-base shadow-lg transition-all active:scale-95">
+                        Ajouter l'Abonnement VIP Hilaya au panier ★
+                    </button>
                 </div>
             </div>
         </section>
 
         <!-- =============================================================
-             ONGLET 3 : GUIDE VPN RÉEL (WIREGUARD / OPENVPN)
+             ONGLET 3 : GUIDE VPN (WIREGUARD RÉEL)
         ============================================================== -->
         <section id="view-vpn" class="tab-view hidden py-12 sm:py-20 px-4 sm:px-6">
             <div class="max-w-5xl mx-auto">
                 <div class="text-center max-w-2xl mx-auto mb-12">
                     <span class="px-3.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/35 text-sky-300 text-xs font-bold uppercase tracking-wider">
-                        Architecture Réseau & Chiffrement
+                        Intégration Réelle WireGuard
                     </span>
                     <h1 class="text-3xl sm:text-5xl font-black text-white mt-4 mb-4">
-                        Comment fonctionne le <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">VPN Hilaya ?</span>
+                        Comment installer votre <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">VPN Hilaya Shield ?</span>
                     </h1>
                     <p class="text-sm sm:text-base text-slate-300">
-                        Notre solution repose sur les protocoles standards <strong class="text-white">WireGuard</strong> et <strong class="text-white">OpenVPN</strong> pour chiffrer intégralement la connexion de votre équipe staff et masquer votre adresse IP réelle.
+                        Hilaya Shield utilise le protocole cryptographique officiel <strong class="text-white">WireGuard</strong> pour protéger votre IP contre les attaques DDoS et sécuriser vos connexions sur Android, iOS et PC.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
                     <div class="p-6 rounded-2xl bg-hilaya-card border border-hilaya-border">
                         <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 font-black text-base flex items-center justify-center mb-4">1</div>
-                        <h3 class="text-lg font-extrabold text-white mb-2">Client officiel WireGuard</h3>
-                        <p class="text-sm text-slate-300 leading-relaxed">Installez l'application officielle gratuite <strong class="text-sky-400">WireGuard</strong> (ou OpenVPN Connect) sur Windows, macOS, Linux, iOS ou Android.</p>
+                        <h3 class="text-lg font-extrabold text-white mb-2">Télécharger l'app WireGuard</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Installez l'application officielle gratuite <strong class="text-sky-400">WireGuard</strong> depuis le Google Play Store (Android), l'App Store (iOS/macOS) ou wireguard.com (Windows/Linux).</p>
                     </div>
                     <div class="p-6 rounded-2xl bg-hilaya-card border border-hilaya-border">
                         <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 font-black text-base flex items-center justify-center mb-4">2</div>
-                        <h3 class="text-lg font-extrabold text-white mb-2">Fichier .conf & QR Code</h3>
-                        <p class="text-sm text-slate-300 leading-relaxed">Après commande du <strong class="text-white">Pack VPN Sécurisé WireGuard</strong>, vous recevez par e-mail votre profil dédié <code class="text-xs bg-slate-900 px-1.5 py-0.5 rounded text-amber-300">hilaya-staff.conf</code>.</p>
+                        <h3 class="text-lg font-extrabold text-white mb-2">Importer votre fichier .conf</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Juste après votre paiement, vous recevez par e-mail votre fichier unique <code class="text-xs bg-slate-900 px-1.5 py-0.5 rounded text-amber-300">hilaya-shield.conf</code> (ainsi qu'un QR code prêt à scanner).</p>
                     </div>
                     <div class="p-6 rounded-2xl bg-hilaya-card border border-hilaya-border">
                         <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 font-black text-base flex items-center justify-center mb-4">3</div>
-                        <h3 class="text-lg font-extrabold text-white mb-2">Tunnel actif en 1 clic</h3>
-                        <p class="text-sm text-slate-300 leading-relaxed">Importez le fichier ou scannez le QR code : votre adresse IP réelle est masquée et vos sessions d'administration sont chiffrées.</p>
+                        <h3 class="text-lg font-extrabold text-white mb-2">Activer en 1 clic</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">Ouvrez WireGuard, importez le fichier <code class="text-xs text-amber-300">.conf</code> et basculez l'interrupteur sur actif : votre IP dédiée anti-DDoS sans logs est immédiatement opérationnelle.</p>
                     </div>
                 </div>
 
                 <div class="p-6 rounded-3xl bg-hilaya-card border border-sky-500/30">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Structure d'un profil WireGuard (.conf)</span>
-                        <span class="text-xs text-emerald-400 font-semibold">Chiffrement ChaCha20-Poly1305</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Aperçu d'un fichier hilaya-shield.conf</span>
+                        <span class="text-xs text-emerald-400 font-semibold">Politique stricte No-Logs • Anti-DDoS</span>
                     </div>
                     <pre class="p-4 rounded-xl bg-hilaya-bg border border-hilaya-border text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">[Interface]
-PrivateKey = &lt;VOTRE_CLE_PRIVEE_UNIQUE&gt;
-Address = 10.66.66.2/32
-DNS = 1.1.1.1
+PrivateKey = &lt;CLE_PRIVEE_GENEREE_POUR_VOUS&gt;
+Address = 10.88.0.2/32
+DNS = 1.1.1.1, 9.9.9.9
 
 [Peer]
-PublicKey = &lt;CLE_PUBLIQUE_SERVEUR_HILAYA&gt;
-Endpoint = vpn.hilaya-secu.net:51820
-AllowedIPs = 0.0.0.0/0
+PublicKey = &lt;CLE_PUBLIQUE_SERVEUR_HILAYA_SHIELD&gt;
+Endpoint = eu-shield.hilaya.net:51820
+AllowedIPs = 0.0.0.0/0, ::/0
 PersistentKeepalive = 25</pre>
                 </div>
             </div>
         </section>
 
         <!-- =============================================================
-             ONGLET 4 : CONDITIONS GÉNÉRALES (CGV / CGU)
+             ONGLET 4 : CONDITIONS GÉNÉRALES
         ============================================================== -->
         <section id="view-cgv" class="tab-view hidden py-12 sm:py-20 px-4 sm:px-6">
             <div class="max-w-4xl mx-auto space-y-6 text-sm text-slate-300 leading-relaxed">
@@ -540,145 +525,23 @@ PersistentKeepalive = 25</pre>
                 </div>
 
                 <div class="p-6 rounded-2xl bg-hilaya-card border border-hilaya-border">
-                    <h2 class="text-lg font-extrabold text-white mb-2">1. Objet & Produits numériques</h2>
-                    <p>La boutique Hilaya propose des produits numériques destinés aux fondateurs et administrateurs de communautés : configurations Discord (Wick, Sapphire), checklists anti-raid, guides d'audit, accès VIP et profils VPN WireGuard. Hilaya est un service indépendant non affilié à Discord Inc.</p>
+                    <h2 class="text-lg font-extrabold text-white mb-2">1. Présentation des services numériques</h2>
+                    <p>La plateforme Hilaya commercialise des produits numériques (configurations Discord Wick & Sapphire, audits de sécurité, accès VIP et profils VPN WireGuard). Hilaya agit en tant que prestataire indépendant et n'est pas affilié à Discord Inc.</p>
                 </div>
 
                 <div class="p-6 rounded-2xl bg-hilaya-card border border-hilaya-border">
-                    <h2 class="text-lg font-extrabold text-white mb-2">2. Commande, E-mail & Livraison</h2>
-                    <p>L'acheteur doit impérativement renseigner une adresse e-mail valide avant le règlement. Les fichiers, guides et accès commandés sont expédiés à cette adresse e-mail dans un délai moyen de quelques minutes à 24 heures maximum après confirmation du paiement.</p>
+                    <h2 class="text-lg font-extrabold text-white mb-2">2. Paiement sécurisé & Livraison numérique</h2>
+                    <p>Les règlements par Carte Bancaire (avec authentification forte 3D Secure) et par PayPal sont traités directement par la passerelle officielle PayPal. Dès la validation du paiement, les fichiers et accès sont expédiés à l'adresse e-mail renseignée par le client.</p>
                 </div>
 
                 <div class="p-6 rounded-2xl bg-hilaya-card border border-hilaya-border">
-                    <h2 class="text-lg font-extrabold text-white mb-2">3. Modalités de paiement</h2>
-                    <p>Les paiements par PayPal ou Carte Bancaire s'effectuent de manière sécurisée via la passerelle de règlement officielle associée au compte professionnel du représentant légal de Hilaya.</p>
+                    <h2 class="text-lg font-extrabold text-white mb-2">3. Politique de remboursement</h2>
+                    <p>S'agissant de contenus numériques fournis immédiatement après validation du paiement, aucun remboursement ne peut être accordé après envoi des configurations, clés VPN ou réalisation de l'audit, conformément à l'article L221-28 du Code de la consommation.</p>
                 </div>
 
                 <div class="p-6 rounded-2xl bg-hilaya-card border border-hilaya-border">
-                    <h2 class="text-lg font-extrabold text-white mb-2">4. Droit de rétractation</h2>
-                    <p>Conformément à l'article L221-28 du Code de la consommation relatif aux contenus numériques fournis sur un support immatériel, l'exécution immédiate de la livraison entraîne la renonciation au droit de rétractation une fois les fichiers envoyés.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- =============================================================
-             VUE 5 : PAGE DÉDIÉE DE PAIEMENT PAR CARTE BANCAIRE INTERACTIVE
-        ============================================================== -->
-        <section id="view-card-checkout" class="tab-view hidden py-10 sm:py-16 px-4 sm:px-6">
-            <div class="max-w-5xl mx-auto">
-                <!-- Bouton retour boutique -->
-                <button onclick="switchTab('boutique')" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-300 hover:text-amber-300 mb-6 transition-colors">
-                    <span>← Retour à la boutique</span>
-                </button>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    
-                    <!-- Colonne Gauche : Récapitulatif exact du panier mémorisé -->
-                    <div class="lg:col-span-5 rounded-3xl bg-hilaya-card border border-hilaya-border p-6 space-y-5">
-                        <div class="flex items-center justify-between border-b border-hilaya-border pb-4">
-                            <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Récapitulatif mémorisé</span>
-                                <h2 class="text-lg font-black text-white">Votre Commande Hilaya</h2>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">SSL 256-bit</span>
-                        </div>
-
-                        <!-- E-mail client -->
-                        <div class="p-3 rounded-xl bg-hilaya-bg border border-hilaya-border text-xs">
-                            <span class="text-slate-400 block">E-mail de livraison :</span>
-                            <strong id="card-page-email" class="text-white text-sm"></strong>
-                        </div>
-
-                        <!-- Liste dynamique des articles du panier -->
-                        <div id="card-page-items" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
-
-                        <!-- Détail des prix & remise NÖEL2026 -->
-                        <div class="pt-4 border-t border-hilaya-border space-y-2 text-xs sm:text-sm">
-                            <div class="flex justify-between text-slate-300">
-                                <span>Sous-total</span>
-                                <span id="card-page-subtotal" class="font-bold">0,00 €</span>
-                            </div>
-                            <div id="card-page-discount-row" class="hidden flex justify-between text-emerald-400 font-bold">
-                                <span>Code Noël (<span id="card-page-promo-label">NÖEL2026</span> -10 %)</span>
-                                <span id="card-page-discount">-0,00 €</span>
-                            </div>
-                            <div class="flex justify-between items-baseline pt-2 border-t border-hilaya-border">
-                                <span class="font-bold text-white">Total exact à payer</span>
-                                <span id="card-page-total" class="text-2xl font-black text-amber-300">0,00 €</span>
-                            </div>
-                        </div>
-
-                        <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/25 text-[11px] text-sky-200 leading-relaxed">
-                            💡 Les fonds sont encaissés directement sur le compte professionnel <strong>PayPal</strong> de Hilaya via le terminal sécurisé (aucun compte PayPal requis pour payer par carte).
-                        </div>
-                    </div>
-
-                    <!-- Colonne Droite : Carte bancaire visuelle en direct + Formulaire -->
-                    <div class="lg:col-span-7 rounded-3xl bg-hilaya-surface border border-amber-400/35 p-6 sm:p-8 shadow-2xl">
-                        <h1 class="text-xl sm:text-2xl font-black text-white mb-6 flex items-center gap-2">
-                            <span>💳 Paiement par Carte Bancaire</span>
-                        </h1>
-
-                        <!-- Aperçu visuel de la carte bancaire qui se remplit en direct -->
-                        <div class="credit-card-visual rounded-2xl p-5 sm:p-6 text-white mb-7 border border-white/15 relative overflow-hidden max-w-md mx-auto">
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="flex items-center gap-2">
-                                    <div class="w-9 h-6 rounded bg-gradient-to-tr from-amber-300 to-yellow-500 opacity-90"></div>
-                                    <span class="text-xs font-bold tracking-widest uppercase text-amber-200/80">Hilaya Pay</span>
-                                </div>
-                                <span class="text-xs font-black tracking-wider uppercase px-2 py-0.5 rounded bg-white/10">VISA / MC</span>
-                            </div>
-
-                            <div id="preview-card-number" class="font-mono text-lg sm:text-xl tracking-[0.2em] font-bold mb-6 text-slate-100">
-                                •••• •••• •••• ••••
-                            </div>
-
-                            <div class="flex items-end justify-between text-xs">
-                                <div>
-                                    <span class="block text-[9px] uppercase tracking-wider text-slate-400">Titulaire de la carte</span>
-                                    <span id="preview-card-holder" class="font-bold tracking-wider uppercase text-sm">VOTRE NOM</span>
-                                </div>
-                                <div class="flex gap-4 text-right">
-                                    <div>
-                                        <span class="block text-[9px] uppercase tracking-wider text-slate-400">Expire</span>
-                                        <span id="preview-card-expiry" class="font-mono font-bold text-sm">MM/AA</span>
-                                    </div>
-                                    <div>
-                                        <span class="block text-[9px] uppercase tracking-wider text-slate-400">CVV</span>
-                                        <span id="preview-card-cvv" class="font-mono font-bold text-sm">•••</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Formulaire Carte Bancaire -->
-                        <form onsubmit="submitCardCheckoutPage(event)" class="space-y-4">
-                            <div>
-                                <label for="page-card-holder" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Nom complet sur la carte</label>
-                                <input type="text" id="page-card-holder" required oninput="syncCardPreview()" placeholder="Ex: THOMAS MARTIN" class="w-full px-4 py-3 rounded-xl bg-hilaya-bg border border-hilaya-border focus:border-amber-400 focus:outline-none text-white text-sm uppercase">
-                            </div>
-
-                            <div>
-                                <label for="page-card-number" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Numéro de carte bancaire</label>
-                                <input type="text" id="page-card-number" required maxlength="19" oninput="handleCardNumberInput(this)" placeholder="4970 1234 5678 9012" class="w-full px-4 py-3 rounded-xl bg-hilaya-bg border border-hilaya-border focus:border-amber-400 focus:outline-none text-white font-mono text-sm">
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label for="page-card-expiry" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Date d'expiration</label>
-                                    <input type="text" id="page-card-expiry" required maxlength="5" oninput="handleCardExpiryInput(this)" placeholder="MM/AA" class="w-full px-4 py-3 rounded-xl bg-hilaya-bg border border-hilaya-border focus:border-amber-400 focus:outline-none text-white font-mono text-sm text-center">
-                                </div>
-                                <div>
-                                    <label for="page-card-cvv" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Code de sécurité (CVV)</label>
-                                    <input type="text" id="page-card-cvv" required maxlength="4" oninput="syncCardPreview()" placeholder="123" class="w-full px-4 py-3 rounded-xl bg-hilaya-bg border border-hilaya-border focus:border-amber-400 focus:outline-none text-white font-mono text-sm text-center">
-                                </div>
-                            </div>
-
-                            <button type="submit" id="btn-pay-exact-amount" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-500 hover:opacity-95 text-slate-950 font-black text-base shadow-xl shadow-emerald-500/20 transition-all active:scale-95 mt-2">
-                                Payer 0,00 € 🔒
-                            </button>
-                        </form>
-                    </div>
+                    <h2 class="text-lg font-extrabold text-white mb-2">4. Confidentialité & Protection des données</h2>
+                    <p>Les adresses e-mail collectées servent exclusivement à la gestion de votre compte membre Hilaya et à la livraison de vos commandes. Aucune donnée bancaire n'est stockée sur nos serveurs.</p>
                 </div>
             </div>
         </section>
@@ -697,14 +560,14 @@ PersistentKeepalive = 25</pre>
             <div class="flex flex-wrap items-center gap-5 font-semibold">
                 <button onclick="switchTab('boutique')" class="hover:text-white transition-colors">Boutique</button>
                 <button onclick="switchTab('vip')" class="hover:text-amber-300 transition-colors">Espace VIP</button>
-                <button onclick="switchTab('vpn')" class="hover:text-sky-300 transition-colors">Guide VPN Réel</button>
+                <button onclick="switchTab('vpn')" class="hover:text-sky-300 transition-colors">Guide VPN</button>
                 <button onclick="switchTab('cgv')" class="hover:text-white transition-colors">Conditions Générales</button>
             </div>
         </div>
     </footer>
 
     <!-- =================================================================
-         MODALE AUTHENTIFICATION (CONNEXION / GOOGLE / APPLE / INSCRIPTION + CODE)
+         MODALE AUTHENTIFICATION (GOOGLE FIREBASE INTELLIGENT + APPLE + EMAIL)
     ================================================================== -->
     <div id="auth-modal-backdrop" onclick="closeAuthModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden"></div>
     <div id="auth-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 pointer-events-none">
@@ -715,18 +578,17 @@ PersistentKeepalive = 25</pre>
                 </svg>
             </button>
 
-            <!-- VUE A : CONNEXION + GOOGLE + APPLE + LIEN INSCRIPTION -->
+            <!-- VUE A : CONNEXION (GOOGLE + APPLE + EMAIL) -->
             <div id="auth-view-login">
                 <div class="text-center mb-6">
                     <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold mb-2">🎄 Espace Membre Hilaya</span>
-                    <h2 class="text-2xl font-black text-white">Connexion</h2>
+                    <h2 class="text-2xl font-black text-white">Se connecter</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">Accédez à vos commandes et à vos avantages VIP.</p>
                 </div>
 
-                <!-- Boutons OAuth Google & Apple officiels -->
+                <!-- Boutons Google & Apple -->
                 <div class="space-y-2.5 mb-5">
                     <button type="button" id="btn-google-login" onclick="handleGoogleSignIn()" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-3 shadow transition-all active:scale-95">
-                        <!-- Logo Google officiel SVG -->
                         <svg class="w-5 h-5" viewBox="0 0 24 24">
                             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
                             <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.05 21.2 7.24 24 12 24z"/>
@@ -737,7 +599,6 @@ PersistentKeepalive = 25</pre>
                     </button>
 
                     <button type="button" onclick="handleSocialLogin('Apple')" class="w-full py-3 px-4 rounded-xl bg-black hover:bg-neutral-900 border border-slate-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-3 shadow transition-all active:scale-95">
-                        <!-- Logo Apple officiel SVG -->
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                             <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
                         </svg>
@@ -751,7 +612,6 @@ PersistentKeepalive = 25</pre>
                     <div class="flex-grow border-t border-hilaya-border"></div>
                 </div>
 
-                <!-- Formulaire de connexion classique -->
                 <form onsubmit="handleClassicLogin(event)" class="space-y-3.5">
                     <div>
                         <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Adresse e-mail</label>
@@ -766,21 +626,20 @@ PersistentKeepalive = 25</pre>
                     </button>
                 </form>
 
-                <!-- Lien vers l'inscription en bas -->
                 <div class="mt-5 pt-4 border-t border-hilaya-border text-center text-xs sm:text-sm text-slate-300">
                     Pas de compte ?
-                    <button type="button" onclick="switchAuthView('register')" class="text-amber-300 hover:text-amber-200 font-extrabold underline underline-offset-4 ml-1">
+                    <button type="button" onclick="openStandardRegistration()" class="text-amber-300 hover:text-amber-200 font-extrabold underline underline-offset-4 ml-1">
                         Inscrit toi !
                     </button>
                 </div>
             </div>
 
-            <!-- VUE B : INSCRIPTION (EMAIL + MOT DE PASSE) -->
+            <!-- VUE B : INSCRIPTION / FINALISATION COMPTE GOOGLE (EMAIL + MOT DE PASSE) -->
             <div id="auth-view-register" class="hidden">
                 <div class="text-center mb-6">
-                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold mb-2">✨ Nouveau Compte</span>
-                    <h2 class="text-2xl font-black text-white">Créer un compte Hilaya</h2>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Entrez votre e-mail et votre mot de passe pour recevoir votre code.</p>
+                    <span id="reg-badge-label" class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold mb-2">✨ Nouveau Compte</span>
+                    <h2 id="reg-title-label" class="text-2xl font-black text-white">Créer un compte Hilaya</h2>
+                    <p id="reg-subtitle-label" class="text-xs sm:text-sm text-slate-400 mt-1">Créez votre mot de passe Hilaya pour recevoir votre code de validation.</p>
                 </div>
 
                 <form onsubmit="handleStartRegistration(event)" class="space-y-4">
@@ -789,7 +648,7 @@ PersistentKeepalive = 25</pre>
                         <input type="email" id="reg-email" required placeholder="exemple@gmail.com" class="w-full px-4 py-3 rounded-xl bg-hilaya-bg border border-hilaya-border focus:border-emerald-400 focus:outline-none text-white text-sm">
                     </div>
                     <div>
-                        <label for="reg-password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Créer un mot de passe</label>
+                        <label for="reg-password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Créer un mot de passe Hilaya</label>
                         <input type="password" id="reg-password" required minlength="6" placeholder="Minimum 6 caractères" class="w-full px-4 py-3 rounded-xl bg-hilaya-bg border border-hilaya-border focus:border-emerald-400 focus:outline-none text-white text-sm">
                     </div>
                     <button type="submit" id="btn-reg-submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm shadow-lg transition-all active:scale-95">
@@ -798,25 +657,25 @@ PersistentKeepalive = 25</pre>
                 </form>
 
                 <div class="mt-5 pt-4 border-t border-hilaya-border text-center text-xs text-slate-400">
-                    Déjà inscrit ?
+                    Déjà un compte validé ?
                     <button type="button" onclick="switchAuthView('login')" class="text-amber-300 font-bold hover:underline ml-1">
                         Retour à la connexion
                     </button>
                 </div>
             </div>
 
-            <!-- VUE C : CONFIRMATION PAR CODE À 6 CHIFFRES -->
+            <!-- VUE C : VALIDATION DU CODE DE CONFIRMATION À 6 CHIFFRES -->
             <div id="auth-view-verify" class="hidden">
                 <div class="text-center mb-5">
-                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold mb-2">📩 Vérification requise</span>
-                    <h2 class="text-xl font-black text-white">Confirmez votre e-mail</h2>
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold mb-2">📩 Confirmation requise</span>
+                    <h2 class="text-xl font-black text-white">Vérifiez votre compte</h2>
                     <p class="text-xs text-slate-300 mt-1">
                         Un code de confirmation pour <strong id="verify-email-display" class="text-white"></strong> a été notifié à <strong>kykylebondi494@gmail.com</strong>.
                     </p>
                 </div>
 
                 <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/35 text-xs text-amber-200 flex items-center justify-between mb-4">
-                    <span>Code de vérification :</span>
+                    <span>Code de confirmation :</span>
                     <span id="verify-code-preview" class="font-mono font-black text-base text-amber-300 tracking-widest bg-slate-900 px-2.5 py-0.5 rounded">------</span>
                 </div>
 
@@ -834,12 +693,12 @@ PersistentKeepalive = 25</pre>
     </div>
 
     <!-- =================================================================
-         PANIER LATÉRAL GLISSANT
+         PANIER LATÉRAL GLISSANT + VRAIS BOUTONS PAYPAL & CARTE BANCAIRE (LIVE SDK)
     ================================================================== -->
     <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden"></div>
     <aside id="cart-drawer" aria-label="Panier d'achat" class="fixed top-0 right-0 h-full w-full max-w-md bg-hilaya-surface border-l border-hilaya-border z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
         
-        <div class="p-5 border-b border-hilaya-border flex items-center justify-between">
+        <div class="p-5 border-b border-hilaya-border flex items-center justify-between shrink-0">
             <div class="flex items-center gap-2">
                 <span class="text-lg">🎁</span>
                 <h2 class="text-lg font-black text-white">Votre Panier Hilaya</h2>
@@ -851,10 +710,12 @@ PersistentKeepalive = 25</pre>
             </button>
         </div>
 
+        <!-- Liste des articles -->
         <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
-        <div class="p-5 border-t border-hilaya-border bg-hilaya-bg/95 space-y-3.5">
-            <!-- Champ Code Promo Noël (-10 %) -->
+        <!-- Pied de panier : Code promo, E-mail livraison, Total et Boutons officiels PayPal + Carte -->
+        <div class="p-5 border-t border-hilaya-border bg-hilaya-bg/95 space-y-3.5 overflow-y-auto max-h-[65vh]">
+            <!-- Code Promo NÖEL2026 (-10%) -->
             <div>
                 <label for="promo-code-input" class="block text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">Code Promo Noël (-10 %)</label>
                 <div class="flex gap-2">
@@ -866,19 +727,21 @@ PersistentKeepalive = 25</pre>
                 <p id="promo-feedback" class="text-[11px] mt-1 hidden"></p>
             </div>
 
-            <!-- Champ E-mail client obligatoire -->
+            <!-- Champ E-mail de livraison obligatoire -->
             <div>
                 <label for="checkout-email-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">
-                    E-mail de réception <span class="text-rose-400">*</span>
+                    Votre adresse e-mail de livraison <span class="text-rose-400">*</span>
                 </label>
-                <input type="email" id="checkout-email-input" required placeholder="votre.email@exemple.com" class="w-full px-3.5 py-2.5 rounded-xl bg-hilaya-card border border-hilaya-border focus:border-sky-400 focus:outline-none text-white text-xs sm:text-sm">
-                <p class="text-[10px] text-slate-400 mt-1">Obligatoire : vos fichiers et accès seront livrés à cette adresse.</p>
+                <input type="email" id="checkout-email-input" oninput="refreshCheckoutPaymentZone()" required placeholder="votre.email@exemple.com" class="w-full px-3.5 py-2.5 rounded-xl bg-hilaya-card border border-hilaya-border focus:border-sky-400 focus:outline-none text-white text-xs sm:text-sm">
+                <p id="email-gate-hint" class="text-[11px] text-amber-300/90 mt-1">
+                    Renseignez votre e-mail pour débloquer le paiement par Carte Bancaire (3D Secure) ou PayPal.
+                </p>
             </div>
 
             <!-- Totaux -->
             <div class="pt-2 border-t border-hilaya-border/70 space-y-1">
                 <div id="discount-row" class="hidden flex items-center justify-between text-xs text-emerald-400 font-bold">
-                    <span>Remise Noël (-10 %)</span>
+                    <span>Remise Noël (<span id="discount-code-label">NÖEL2026</span> -10 %)</span>
                     <span id="cart-discount-amount">-0,00 €</span>
                 </div>
                 <div class="flex items-center justify-between">
@@ -887,33 +750,104 @@ PersistentKeepalive = 25</pre>
                 </div>
             </div>
 
-            <!-- Boutons PayPal & Carte Bancaire -->
-            <div class="grid grid-cols-1 gap-2.5">
-                <button type="button" onclick="handlePayPalCheckout()" class="w-full py-3.5 px-4 rounded-xl bg-[#0070BA] hover:bg-[#005EA6] text-white font-extrabold text-sm shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                        <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106z"/>
-                    </svg>
-                    <span>Payer avec PayPal</span>
-                </button>
+            <!-- Zone officielle PayPal & Carte Bancaire (débloquée dès que panier non vide + e-mail valide) -->
+            <div id="payment-gate-locked" class="p-3.5 rounded-xl bg-hilaya-card border border-hilaya-border text-center text-xs text-slate-400">
+                🔒 Ajoutez au moins 1 pack et entrez votre adresse e-mail ci-dessus pour afficher les boutons <strong>Carte Bancaire</strong> et <strong>PayPal</strong>.
+            </div>
 
-                <button type="button" onclick="goToCardCheckoutPage()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-black text-sm shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                    </svg>
-                    <span>Payer par Carte Bancaire</span>
-                </button>
+            <div id="payment-gate-unlocked" class="hidden space-y-2">
+                <div class="flex items-center justify-between text-[11px] text-emerald-400 font-bold px-1">
+                    <span>🛡️ Paiement chiffré & 3D Secure actif</span>
+                    <span>Revolut / Visa / Mastercard</span>
+                </div>
+                <div class="paypal-sdk-wrapper">
+                    <div id="paypal-button-container"></div>
+                </div>
             </div>
         </div>
     </aside>
+
+    <!-- =================================================================
+         MODALE PLEIN ÉCRAN 1 : PAIEMENT ACCEPTÉ
+    ================================================================== -->
+    <div id="modal-payment-success" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-lg rounded-3xl bg-hilaya-surface border-2 border-emerald-400 p-7 sm:p-9 shadow-2xl shadow-emerald-500/20 text-center animate-pop-in relative overflow-hidden">
+            <!-- Halo vert festif -->
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-emerald-500/20 blur-3xl rounded-full pointer-events-none"></div>
+
+            <!-- Icône coche verte animée -->
+            <div class="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-emerald-500/30 animate-bounce">
+                <svg class="w-10 h-10 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-black uppercase tracking-wider mb-2">
+                Transaction Confirmée
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">PAIEMENT ACCEPTÉ</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6">
+                Merci pour votre confiance ! Votre commande a bien été validée et transmise pour livraison vers <strong id="success-customer-email" class="text-emerald-300"></strong>.
+            </p>
+
+            <!-- Récapitulatif officiel -->
+            <div class="p-4 rounded-2xl bg-hilaya-bg border border-hilaya-border text-left space-y-2.5 text-xs sm:text-sm mb-6">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">N° de transaction :</span>
+                    <span id="success-tx-id" class="font-mono font-bold text-amber-300">--</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Montant payé :</span>
+                    <span id="success-paid-amount" class="font-black text-emerald-400 text-base">0,00 €</span>
+                </div>
+                <div class="pt-2 border-t border-hilaya-border">
+                    <span class="text-slate-400 block mb-1">Produits commandés :</span>
+                    <p id="success-items-list" class="text-white font-semibold text-xs leading-relaxed"></p>
+                </div>
+            </div>
+
+            <button onclick="closeSuccessModal()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-95 text-slate-950 font-black text-sm sm:text-base shadow-lg transition-all active:scale-95">
+                Retourner sur la boutique Hilaya 🎄
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         MODALE PLEIN ÉCRAN 2 : PAIEMENT REFUSÉ
+    ================================================================== -->
+    <div id="modal-payment-error" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-3xl bg-hilaya-surface border-2 border-rose-500 p-7 sm:p-9 shadow-2xl shadow-rose-500/20 text-center animate-pop-in relative overflow-hidden">
+            <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-rose-500/20 blur-3xl rounded-full pointer-events-none"></div>
+
+            <!-- Icône croix rouge animée -->
+            <div class="w-20 h-20 rounded-full bg-rose-500/20 border-2 border-rose-500 flex items-center justify-center mx-auto mb-5 shadow-lg shadow-rose-500/30 animate-pulse">
+                <svg class="w-10 h-10 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </div>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 text-xs font-black uppercase tracking-wider mb-2">
+                Échec de l'opération
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">PAIEMENT REFUSÉ</h2>
+            <p id="error-reason-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
+                Le paiement a été refusé par votre banque (fonds insuffisants, plafond atteint, échec de la validation 3D Secure Revolut/banque) ou l'opération a été annulée. Vos articles sont toujours conservés dans votre panier.
+            </p>
+
+            <button onclick="retryCheckoutFromError()" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-500 hover:opacity-95 text-white font-black text-sm sm:text-base shadow-lg transition-all active:scale-95">
+                Réessayer le paiement →
+            </button>
+        </div>
+    </div>
 
     <!-- Notifications Toast -->
     <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
 
     <!-- =================================================================
-         FIREBASE AUTHENTICATION (VRAIE CONNEXION GOOGLE AVEC hilaya-sotre)
+         FIREBASE AUTHENTICATION v10 (MODULAR CDN + VÉRIFICATION PROFIL HILAYA)
     ================================================================== -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import {
             getAuth,
             GoogleAuthProvider,
@@ -922,9 +856,8 @@ PersistentKeepalive = 25</pre>
             getRedirectResult,
             onAuthStateChanged,
             signOut
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-        // Configuration officielle du projet Firebase hilaya-sotre
         const firebaseConfig = {
             apiKey: "AIzaSyCHzpaI9cEd2rhviI45zLSVBLEk4wk_qKY",
             authDomain: "hilaya-sotre.firebaseapp.com",
@@ -940,7 +873,32 @@ PersistentKeepalive = 25</pre>
         const googleProvider = new GoogleAuthProvider();
         googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-        // Fonction déclenchée par le bouton "Continuer avec Google"
+        // Traite le résultat d'une authentification Google
+        function processGoogleFirebaseUser(user) {
+            if (!user || !user.email) return;
+            const emailLower = user.email.toLowerCase();
+            const registeredUsers = window.getHilayaRegisteredUsers();
+
+            // Vérifie dans localStorage ('hilaya_registered_users') si cet e-mail Google a déjà finalisé son profil Hilaya
+            if (registeredUsers[emailLower]) {
+                window.setAuthenticatedUser({
+                    name: user.displayName || registeredUsers[emailLower].name || emailLower.split('@')[0],
+                    email: user.email,
+                    photoURL: user.photoURL || '',
+                    provider: 'Google'
+                });
+                window.closeAuthModal();
+                window.notify(`🎄 Bon retour sur Hilaya, ${user.displayName || user.email} !`);
+            } else {
+                // Premier passage avec ce compte Google -> ouvre l'étape de création de mot de passe + code de confirmation
+                window.startGoogleProfileCompletion({
+                    name: user.displayName || emailLower.split('@')[0],
+                    email: user.email,
+                    photoURL: user.photoURL || ''
+                });
+            }
+        }
+
         window.handleGoogleSignIn = async function () {
             const btn = document.getElementById('btn-google-login');
             const originalHtml = btn ? btn.innerHTML : '';
@@ -952,34 +910,26 @@ PersistentKeepalive = 25</pre>
             try {
                 const result = await signInWithPopup(auth, googleProvider);
                 if (result && result.user) {
-                    window.setAuthenticatedUser({
-                        name: result.user.displayName || 'Membre Google',
-                        email: result.user.email || '',
-                        photoURL: result.user.photoURL || '',
-                        provider: 'Google'
-                    });
-                    window.closeAuthModal();
-                    window.notify(`🎄 Connecté avec Google : ${result.user.email}`);
+                    processGoogleFirebaseUser(result.user);
                 }
             } catch (err) {
-                // Sur mobile ou si la fenêtre pop-up est bloquée, bascule sur la redirection Google officielle
                 if (
                     err &&
                     (err.code === 'auth/popup-blocked' ||
                         err.code === 'auth/cancelled-popup-request' ||
                         err.code === 'auth/operation-not-supported-in-this-environment')
                 ) {
-                    window.notify('Redirection vers la connexion Google...');
+                    window.notify('Redirection vers Google...');
                     try {
                         await signInWithRedirect(auth, googleProvider);
                         return;
                     } catch (redirectErr) {
-                        window.notify('⚠️ Erreur redirection Google : ' + (redirectErr.message || 'Vérifiez vos paramètres Firebase'));
+                        window.notify('⚠️ Erreur redirection Google : ' + (redirectErr.message || 'Vérifiez Firebase'));
                     }
                 } else if (err && err.code === 'auth/unauthorized-domain') {
                     window.notify('⚠️ Ajoutez votre domaine Netlify dans Firebase > Authentication > Settings > Authorized domains.');
                 } else {
-                    window.notify('⚠️ Connexion Google annulée ou indisponible.');
+                    window.notify('⚠️ Connexion Google annulée.');
                 }
             } finally {
                 if (btn) {
@@ -989,7 +939,6 @@ PersistentKeepalive = 25</pre>
             }
         };
 
-        // Déconnexion Firebase + session locale
         window.handleSignOutAll = async function () {
             try {
                 await signOut(auth);
@@ -997,193 +946,179 @@ PersistentKeepalive = 25</pre>
             window.clearLocalUserSession();
         };
 
-        // Écoute le retour de signInWithRedirect si utilisé
+        // Récupération après redirection mobile
         getRedirectResult(auth)
             .then((result) => {
                 if (result && result.user) {
-                    window.setAuthenticatedUser({
-                        name: result.user.displayName || 'Membre Google',
-                        email: result.user.email || '',
-                        photoURL: result.user.photoURL || '',
-                        provider: 'Google'
-                    });
-                    window.notify(`🎄 Connecté avec Google : ${result.user.email}`);
+                    processGoogleFirebaseUser(result.user);
                 }
             })
             .catch(() => {});
 
-        // Synchronise l'état d'authentification Firebase en temps réel
+        // Restaure la session si l'utilisateur Google a déjà un profil validé
         onAuthStateChanged(auth, (firebaseUser) => {
-            if (firebaseUser) {
-                window.setAuthenticatedUser({
-                    name: firebaseUser.displayName || 'Membre Google',
-                    email: firebaseUser.email || '',
-                    photoURL: firebaseUser.photoURL || '',
-                    provider: 'Google'
-                });
+            if (firebaseUser && firebaseUser.email) {
+                const emailLower = firebaseUser.email.toLowerCase();
+                const registeredUsers = window.getHilayaRegisteredUsers();
+                if (registeredUsers[emailLower]) {
+                    window.setAuthenticatedUser({
+                        name: firebaseUser.displayName || registeredUsers[emailLower].name || emailLower.split('@')[0],
+                        email: firebaseUser.email,
+                        photoURL: firebaseUser.photoURL || '',
+                        provider: 'Google'
+                    });
+                }
             }
         });
     </script>
 
     <!-- =================================================================
-         JAVASCRIPT APPLICATIF (BOUTIQUE, PANIER, CARTE, INSCRIPTION CODE)
+         LOGIQUE APPLICATIVE (CATALOGUE, PANIER, SDK PAYPAL LIVE + 3DS, AUTH)
     ================================================================== -->
     <script>
-        const PAYPAL_EXACT_URL = 'https://www.paypal.biz/LaetitiaCostacabral';
         const ADMIN_EMAIL = 'kykylebondi494@gmail.com';
+        const STORAGE_USERS_KEY = 'hilaya_registered_users';
 
-        // Catalogue complet des 8 produits + Pass VIP
+        // Catalogue complet des 8 packs + Abonnement VIP Hilaya
         const CATALOG = [
             {
-                id: 'essentiel',
+                id: 'essentiel_discord',
                 category: 'securite',
                 icon: '🛡️',
-                name: 'Pack Sécurité Essentiel',
-                tag: 'Essentiel',
-                price: 9.99,
+                name: 'Pack Essentiel Discord',
+                tag: 'Sécurité Base',
+                price: 4.99,
                 period: 'paiement unique',
                 featured: false,
-                description: 'La base indispensable Wick & Sapphire + hiérarchie des rôles pour protéger immédiatement votre serveur.',
+                description: 'Configuration Wick + Sapphire anti-raid de base pour sécuriser rapidement votre serveur.',
                 features: [
-                    'Configuration de base Wick & Sapphire',
-                    'Hiérarchie propre des rôles & permissions',
-                    'Checklist anti-raid prête à appliquer'
+                    'Réglage anti-raid de base Wick & Sapphire',
+                    'Protection des salons & rôles essentiels',
+                    'Guide d’installation rapide inclus'
                 ]
             },
             {
-                id: 'antiraid_pro',
+                id: 'protection_pro',
                 category: 'securite',
                 icon: '🚨',
-                name: 'Pack Anti-Raid Pro',
-                tag: 'Haute Sécurité',
+                name: 'Pack Protection Pro',
+                tag: 'Anti-Nuke & Logs',
+                price: 9.99,
+                period: 'paiement unique',
+                featured: true,
+                description: 'Configuration complète Wick + Sapphire, anti-nuke, logs avancés et automod.',
+                features: [
+                    'Anti-nuke & quarantaine automatique',
+                    'Logs avancés & filtres automod complets',
+                    'Protection anti-spam & webhooks'
+                ]
+            },
+            {
+                id: 'forteresse_ultime',
+                category: 'securite',
+                icon: '🏰',
+                name: 'Pack Forteresse Ultime',
+                tag: 'Sécurité Maximale',
                 price: 19.99,
                 period: 'paiement unique',
                 featured: false,
-                description: 'Protection maximale contre les suppressions massives de salons, webhooks et attaques coordonnées.',
+                description: 'Sécurité maximale multi-serveurs, permissions, anti-raid intelligent et support prioritaire.',
                 features: [
-                    'Bouclier anti-nuke & quarantaine auto',
-                    'Blocage des webhooks non autorisés',
-                    'Limites strictes sur bans/kicks massifs'
+                    'Protection multi-serveurs haute sécurité',
+                    'Matrice complète des permissions staff',
+                    'Support prioritaire à la mise en place'
                 ]
             },
             {
-                id: 'vpn_wireguard',
+                id: 'vpn_1_mois',
                 category: 'vpn',
                 icon: '🌐',
-                name: 'Pack VPN Sécurisé WireGuard',
-                tag: 'VPN Réel',
-                price: 14.99,
-                period: 'paiement unique',
+                name: 'VPN Hilaya Shield — 1 Mois',
+                tag: 'WireGuard 30 Jours',
+                price: 5.99,
+                period: '/ 1 mois',
                 featured: false,
-                description: 'Profils WireGuard chiffrés + QR codes pour masquer l’adresse IP de votre équipe d’administration.',
+                description: 'Configuration WireGuard rapide, IP dédiée anti-DDoS et politique stricte sans logs.',
                 features: [
-                    'Fichier de configuration WireGuard (.conf)',
-                    'Chiffrement intégral du trafic staff',
-                    'Compatible PC, Mac, iOS et Android'
+                    'Fichier WireGuard (.conf) + QR Code',
+                    'IP dédiée protégée anti-DDoS',
+                    'Politique stricte No-Logs'
                 ]
             },
             {
-                id: 'full_secu_vpn',
+                id: 'vpn_1_an',
+                category: 'vpn',
+                icon: '⚡',
+                name: 'VPN Hilaya Shield — 1 An',
+                tag: 'Multi-Appareils',
+                price: 39.99,
+                period: '/ 1 an',
+                featured: false,
+                description: 'Accès annuel illimité multi-appareils (Android, PC, iOS) via WireGuard.',
+                features: [
+                    'Accès illimité pendant 12 mois',
+                    'Multi-appareils : Android, PC & iOS',
+                    'IP dédiée anti-DDoS haute vitesse'
+                ]
+            },
+            {
+                id: 'secu_vpn_combo',
                 category: 'securite',
                 icon: '🎄',
-                name: 'Pack Full Sécurité + VPN',
-                tag: 'Best-Seller Noël',
-                price: 29.99,
-                period: 'pack combiné',
-                featured: true,
-                description: 'L’alliance complète : protection anti-raid avancée Wick & Sapphire + VPN WireGuard chiffré inclus.',
+                name: 'Pack Sécurité + VPN Combo',
+                tag: 'Offre Combinée',
+                price: 13.99,
+                period: 'pack duo',
+                featured: false,
+                description: 'Protection Discord Pro + 1 mois de VPN WireGuard inclus.',
                 features: [
-                    'Pack Anti-Raid Pro + VPN WireGuard réunis',
-                    'Système de vérification anti-bot complet',
-                    'Support prioritaire à l’installation'
+                    'Pack Protection Pro complet inclus',
+                    '1 mois de VPN Hilaya Shield WireGuard',
+                    'Économie immédiate sur le duo'
                 ]
             },
             {
-                id: 'logs_surveillance',
-                category: 'securite',
-                icon: '📋',
-                name: 'Pack Logs & Surveillance Avancée',
-                tag: 'Traçabilité 24/7',
+                id: 'audit_nettoyage',
+                category: 'audit',
+                icon: '🔍',
+                name: 'Audit & Nettoyage de Serveur',
+                tag: 'Diagnostic Complet',
                 price: 7.99,
                 period: 'paiement unique',
                 featured: false,
-                description: 'Enregistrement détaillé de chaque action sur votre serveur (messages, vocaux, rôles, permissions).',
+                description: 'Vérification complète des failles, bots malveillants et permissions.',
                 features: [
-                    'Salons de logs séparés par catégorie',
-                    'Alertes instantanées en cas de modification',
-                    'Historique clair pour votre équipe modération'
+                    'Détection des failles et accès cachés',
+                    'Nettoyage des bots & webhooks suspects',
+                    'Rapport clair de correction'
                 ]
             },
             {
-                id: 'permissions_blindees',
-                category: 'securite',
-                icon: '🔐',
-                name: 'Pack Permissions & Rôles Blindés',
-                tag: 'Zéro Faille',
-                price: 11.99,
-                period: 'paiement unique',
-                featured: false,
-                description: 'Architecture stricte des grades staff et membres afin d’éviter toute élévation de privilèges.',
-                features: [
-                    'Grille complète des permissions par grade',
-                    'Cloisonnement des accès sensibles',
-                    'Protection contre les abus de permissions'
-                ]
-            },
-            {
-                id: 'sapphire_ultra',
+                id: 'createur_communaute',
                 category: 'securite',
                 icon: '💎',
-                name: 'Pack Bot Modération Sapphire Ultra',
-                tag: 'Auto-Modération',
-                price: 12.99,
+                name: 'Pack Créateur & Communauté',
+                tag: 'Serveur Clé en Main',
+                price: 14.99,
                 period: 'paiement unique',
                 featured: false,
-                description: 'Réglage complet de Sapphire : auto-modération intelligente, filtres anti-liens, accueil et tickets.',
+                description: 'Sécurité Discord + configuration salons, rôles, tickets et protection staff.',
                 features: [
-                    'Filtres anti-spam, anti-liens & anti-mentions',
-                    'Panneau de tickets & messages de bienvenue',
-                    'Échelle de sanctions automatisées'
+                    'Sécurité anti-raid + protection staff',
+                    'Structure propre des salons & rôles',
+                    'Système de tickets support prêt'
                 ]
             },
             {
-                id: 'audit_post_raid',
-                category: 'audit',
-                icon: '🔍',
-                name: 'Pack Audit & Réparation Post-Raid Express',
-                tag: 'Intervention & Audit',
-                price: 24.99,
-                period: 'paiement unique',
-                featured: false,
-                description: 'Analyse complète de vos failles et protocole express de remise en état et sauvegarde de serveur.',
-                features: [
-                    'Diagnostic complet de vos failles actuelles',
-                    'Protocole de restauration rapide post-attaque',
-                    'Méthode de sauvegarde complète du serveur'
-                ]
-            },
-            {
-                id: 'vip_mensuel',
+                id: 'vip_hilaya',
                 category: 'vip',
                 icon: '★',
-                name: 'Pass VIP Mensuel',
+                name: 'Abonnement VIP Hilaya',
                 tag: 'Club VIP',
-                price: 14.99,
+                price: 12.99,
                 period: '/ mois',
                 hiddenFromGrid: true,
-                description: 'Accès VIP mensuel avec salon privé et support prioritaire.',
-                features: []
-            },
-            {
-                id: 'vip_lifetime',
-                category: 'vip',
-                icon: '👑',
-                name: 'Pass VIP À Vie',
-                tag: 'Club VIP',
-                price: 49.99,
-                period: 'paiement unique',
-                hiddenFromGrid: true,
-                description: 'Accès VIP permanent et tous les futurs packs offerts à vie.',
+                description: 'Support 24/7 prioritaire, configs VPN exclusives, -20% permanents, badge VIP et alertes failles.',
                 features: []
             }
         ];
@@ -1192,7 +1127,13 @@ PersistentKeepalive = 25</pre>
         let activeCategory = 'all';
         let discountRate = 0;
         let activePromoCode = '';
+        let paypalButtonsRendered = false;
+
+        // État pour l'inscription / finalisation Google
         let pendingRegEmail = '';
+        let pendingRegName = '';
+        let pendingRegPhoto = '';
+        let pendingRegProvider = 'Email';
         let pendingRegPassword = '';
         let pendingRegCode = '';
         let currentSessionUser = null;
@@ -1211,7 +1152,7 @@ PersistentKeepalive = 25</pre>
             setTimeout(() => {
                 el.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => el.remove(), 300);
-            }, 3600);
+            }, 3800);
         }
 
         // Copier le code promo NÖEL2026 en un clic
@@ -1225,7 +1166,7 @@ PersistentKeepalive = 25</pre>
             notify('🎄 Code promo copié : NÖEL2026 (-10 %)');
         }
 
-        // Animation lettre par lettre sur le titre principal
+        // Animation lettre par lettre du titre
         function animateHeroLetters() {
             const titleEl = document.getElementById('animated-hero-title');
             if (!titleEl) return;
@@ -1245,7 +1186,7 @@ PersistentKeepalive = 25</pre>
                     if (word.includes('Hilaya')) {
                         charSpan.className += ' text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-400 to-emerald-400';
                     }
-                    charSpan.style.animationDelay = `${delayIndex * 25}ms`;
+                    charSpan.style.animationDelay = `${delayIndex * 24}ms`;
                     wordSpan.appendChild(charSpan);
                     delayIndex++;
                 }
@@ -1257,7 +1198,7 @@ PersistentKeepalive = 25</pre>
             });
         }
 
-        // Canvas de flocons de neige
+        // Neige animée en arrière-plan
         function initSnowCanvas() {
             const canvas = document.getElementById('snow-canvas');
             const ctx = canvas.getContext('2d');
@@ -1302,7 +1243,7 @@ PersistentKeepalive = 25</pre>
             drawSnow();
         }
 
-        // Changement d'onglets
+        // Navigation par onglets
         function switchTab(tabName) {
             document.querySelectorAll('.tab-view').forEach(sec => {
                 sec.classList.add('hidden');
@@ -1382,7 +1323,9 @@ PersistentKeepalive = 25</pre>
             }).join('');
         }
 
-        // Gestion du panier
+        // =================================================================
+        // GESTION DU PANIER & CODE PROMO NÖEL2026 (-10%)
+        // =================================================================
         function addToCart(productId) {
             const item = CATALOG.find(p => p.id === productId);
             if (!item) return;
@@ -1406,7 +1349,6 @@ PersistentKeepalive = 25</pre>
             updateCartDisplay();
         }
 
-        // Code Promo NÖEL2026 (-10 %)
         function applyPromoCode() {
             const input = document.getElementById('promo-code-input');
             const feedback = document.getElementById('promo-feedback');
@@ -1421,7 +1363,7 @@ PersistentKeepalive = 25</pre>
             } else {
                 discountRate = 0;
                 activePromoCode = '';
-                feedback.textContent = 'Code invalide. Utilisez le code de Noël : NÖEL2026';
+                feedback.textContent = 'Code invalide. Essayez le code de Noël : NÖEL2026';
                 feedback.className = 'text-[11px] mt-1 text-rose-400 font-semibold block';
             }
             updateCartDisplay();
@@ -1429,8 +1371,8 @@ PersistentKeepalive = 25</pre>
 
         function getCartTotals() {
             const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-            const discountValue = subtotal * discountRate;
-            const finalTotal = Math.max(0, subtotal - discountValue);
+            const discountValue = Number((subtotal * discountRate).toFixed(2));
+            const finalTotal = Number(Math.max(0, subtotal - discountValue).toFixed(2));
             return { subtotal, discountValue, finalTotal };
         }
 
@@ -1459,25 +1401,26 @@ PersistentKeepalive = 25</pre>
                     <div class="text-center py-12 px-4">
                         <div class="text-3xl mb-2">❄️</div>
                         <p class="text-sm font-bold text-white">Votre panier est vide</p>
-                        <p class="text-xs text-slate-400 mt-1">Ajoutez un pack sécurité, un VPN WireGuard ou un Pass VIP.</p>
+                        <p class="text-xs text-slate-400 mt-1">Ajoutez un pack sécurité, un VPN WireGuard ou l'Abonnement VIP.</p>
                     </div>
                 `;
-                return;
+            } else {
+                list.innerHTML = cart.map(item => `
+                    <div class="p-3.5 rounded-2xl bg-hilaya-card border border-hilaya-border flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="text-xs sm:text-sm font-bold text-white">${item.name}</h4>
+                            <p class="text-xs text-amber-300 font-semibold">${formatEuro(item.price)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm">-</button>
+                            <span class="text-xs font-extrabold text-white w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm">+</button>
+                        </div>
+                    </div>
+                `).join('');
             }
 
-            list.innerHTML = cart.map(item => `
-                <div class="p-3.5 rounded-2xl bg-hilaya-card border border-hilaya-border flex items-center justify-between gap-3">
-                    <div>
-                        <h4 class="text-xs sm:text-sm font-bold text-white">${item.name}</h4>
-                        <p class="text-xs text-amber-300 font-semibold">${formatEuro(item.price)}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="updateQuantity('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm">-</button>
-                        <span class="text-xs font-extrabold text-white w-4 text-center">${item.qty}</span>
-                        <button onclick="updateQuantity('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm">+</button>
-                    </div>
-                </div>
-            `).join('');
+            refreshCheckoutPaymentZone();
         }
 
         function toggleCart(open) {
@@ -1486,166 +1429,191 @@ PersistentKeepalive = 25</pre>
             if (open) {
                 backdrop.classList.remove('hidden');
                 requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+                refreshCheckoutPaymentZone();
             } else {
                 drawer.classList.add('translate-x-full');
                 setTimeout(() => backdrop.classList.add('hidden'), 280);
             }
         }
 
-        function validateCheckoutPrerequisites() {
-            if (cart.length === 0) {
-                notify('⚠️ Votre panier est vide !');
-                return null;
-            }
+        // =================================================================
+        // VRAI MODULE OFFICIEL PAYPAL & CARTE BANCAIRE (LIVE SDK + 3DS)
+        // =================================================================
+        function isCheckoutEmailValid() {
             const emailInput = document.getElementById('checkout-email-input');
-            const customerEmail = emailInput.value.trim();
-            if (!customerEmail || !customerEmail.includes('@') || !customerEmail.includes('.')) {
-                emailInput.focus();
-                emailInput.classList.add('border-rose-500');
-                notify('⚠️ Veuillez saisir votre adresse e-mail avant de payer.');
-                return null;
-            }
-            emailInput.classList.remove('border-rose-500');
-            return customerEmail;
+            if (!emailInput) return false;
+            const val = emailInput.value.trim();
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
         }
 
-        // Envoi des détails de commande à kykylebondi494@gmail.com (avec secours mailto clair)
-        async function sendOrderNotificationToAdmin(customerEmail, paymentMethod, extraDetails = '') {
-            const { finalTotal } = getCartTotals();
-            const productsSummary = cart.map(i => `${i.name} (x${i.qty}) - ${formatEuro(i.price * i.qty)}`).join(' | ');
-            const subject = `🎄 Commande Hilaya (${formatEuro(finalTotal)}) - ${paymentMethod}`;
-            const bodyText = `Client : ${customerEmail}\nMode de paiement : ${paymentMethod}\nProduits : ${productsSummary}\nCode promo : ${activePromoCode || 'Aucun'}\nTotal : ${formatEuro(finalTotal)}\nDétails : ${extraDetails || 'Redirection PayPal'}`;
+        function refreshCheckoutPaymentZone() {
+            const lockedBox = document.getElementById('payment-gate-locked');
+            const unlockedBox = document.getElementById('payment-gate-unlocked');
+            const emailValid = isCheckoutEmailValid();
+            const hasItems = cart.length > 0;
 
-            try {
-                const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        _subject: subject,
-                        Client_Email: customerEmail,
-                        Mode_De_Paiement: paymentMethod,
-                        Produits_Commandes: productsSummary,
-                        Code_Promo: activePromoCode || 'Aucun',
-                        Montant_Total: formatEuro(finalTotal),
-                        Details_Complementaires: extraDetails || 'Redirection vers PayPal effectuée'
-                    })
-                });
-                if (!res.ok) {
-                    const mailtoLink = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-                    window.open(mailtoLink, '_blank');
+            if (hasItems && emailValid) {
+                lockedBox.classList.add('hidden');
+                unlockedBox.classList.remove('hidden');
+                initPayPalLiveButtons();
+            } else {
+                lockedBox.classList.remove('hidden');
+                unlockedBox.classList.add('hidden');
+            }
+        }
+
+        function initPayPalLiveButtons() {
+            if (paypalButtonsRendered) return;
+            if (typeof window.paypal === 'undefined') return;
+
+            const container = document.getElementById('paypal-button-container');
+            if (!container) return;
+
+            paypalButtonsRendered = true;
+
+            window.paypal.Buttons({
+                style: {
+                    layout: 'vertical',
+                    shape: 'rect',
+                    label: 'pay',
+                    height: 45
+                },
+
+                // Création dynamique de la commande PayPal en EUR avec le total exact du panier
+                createOrder: function (data, actions) {
+                    const { finalTotal } = getCartTotals();
+                    const customerEmail = document.getElementById('checkout-email-input').value.trim();
+                    const itemsDescription = cart.map(i => `${i.name} x${i.qty}`).join(', ').substring(0, 127);
+
+                    return actions.order.create({
+                        intent: 'CAPTURE',
+                        payer: {
+                            email_address: customerEmail
+                        },
+                        purchase_units: [
+                            {
+                                description: itemsDescription || 'Commande Hilaya Noël 2026',
+                                amount: {
+                                    currency_code: 'EUR',
+                                    value: finalTotal.toFixed(2)
+                                }
+                            }
+                        ],
+                        application_context: {
+                            brand_name: 'Hilaya Noël 2026',
+                            shipping_preference: 'NO_SHIPPING'
+                        }
+                    });
+                },
+
+                // Capture réelle après validation de la carte (3D Secure Revolut / banque) ou du compte PayPal
+                onApprove: async function (data, actions) {
+                    try {
+                        const details = await actions.order.capture();
+                        const txId = (details && details.id) ? details.id : (data.orderID || 'HILAYA-' + Date.now());
+                        const customerEmail = document.getElementById('checkout-email-input').value.trim();
+                        const { finalTotal } = getCartTotals();
+                        const itemsSummary = cart.map(i => `${i.name} (x${i.qty}) - ${formatEuro(i.price * i.qty)}`).join(' | ');
+                        const promoUsed = activePromoCode || 'Aucun';
+                        const paidAmountFormatted = formatEuro(finalTotal);
+
+                        // Envoi automatique des détails de la commande validée à kykylebondi494@gmail.com
+                        try {
+                            await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Accept': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    _subject: `✅ PAIEMENT ACCEPTÉ Hilaya (${paidAmountFormatted}) - ${txId}`,
+                                    Statut_Transaction: 'PAIEMENT ACCEPTÉ ET CAPTURÉ',
+                                    ID_Transaction_PayPal: txId,
+                                    Email_Client: customerEmail,
+                                    Produits_Achetes: itemsSummary,
+                                    Code_Promo_Utilise: promoUsed,
+                                    Montant_Total_Paye: paidAmountFormatted
+                                })
+                            });
+                        } catch (mailErr) {}
+
+                        // Remplissage et ouverture de la fenêtre modale PAIEMENT ACCEPTÉ
+                        document.getElementById('success-customer-email').textContent = customerEmail;
+                        document.getElementById('success-tx-id').textContent = txId;
+                        document.getElementById('success-paid-amount').textContent = paidAmountFormatted;
+                        document.getElementById('success-items-list').textContent = itemsSummary;
+
+                        // Vide le panier après capture réussie
+                        cart = [];
+                        discountRate = 0;
+                        activePromoCode = '';
+                        const promoInput = document.getElementById('promo-code-input');
+                        if (promoInput) promoInput.value = '';
+                        const promoFb = document.getElementById('promo-feedback');
+                        if (promoFb) promoFb.classList.add('hidden');
+                        updateCartDisplay();
+
+                        toggleCart(false);
+                        document.getElementById('modal-payment-success').classList.remove('hidden');
+                    } catch (captureErr) {
+                        showPaymentRefusedModal(
+                            'La capture finale du paiement a été refusée par votre banque ou la session a expiré. Vos articles sont toujours dans votre panier.'
+                        );
+                    }
+                },
+
+                // Refus bancaire, plafond, échec 3D Secure ou erreur technique
+                onError: function (err) {
+                    showPaymentRefusedModal(
+                        'Le paiement par carte bancaire ou PayPal a été refusé par l’établissement bancaire (fonds insuffisants, carte non autorisée ou échec de la vérification 3D Secure). Aucun montant n’a été débité.'
+                    );
+                },
+
+                // Annulation par le client ou fermeture de la fenêtre 3D Secure
+                onCancel: function (data) {
+                    showPaymentRefusedModal(
+                        'Vous avez annulé le paiement ou fermé la fenêtre de confirmation bancaire 3D Secure. Votre panier a été conservé.'
+                    );
                 }
-            } catch (e) {
-                const mailtoLink = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-                window.open(mailtoLink, '_blank');
-            }
+            }).render('#paypal-button-container');
         }
 
-        // 1. Paiement direct via PayPal
-        async function handlePayPalCheckout() {
-            const customerEmail = validateCheckoutPrerequisites();
-            if (!customerEmail) return;
-
-            notify('Transmission de votre commande et redirection PayPal...');
-            await sendOrderNotificationToAdmin(customerEmail, 'PayPal Direct');
-            window.open(PAYPAL_EXACT_URL, '_blank', 'noopener,noreferrer');
+        function closeSuccessModal() {
+            document.getElementById('modal-payment-success').classList.add('hidden');
         }
 
-        // 2. Bascule vers la page dédiée de paiement par Carte Bancaire
-        function goToCardCheckoutPage() {
-            const customerEmail = validateCheckoutPrerequisites();
-            if (!customerEmail) return;
-
-            const { subtotal, discountValue, finalTotal } = getCartTotals();
-
-            document.getElementById('card-page-email').textContent = customerEmail;
-            document.getElementById('card-page-subtotal').textContent = formatEuro(subtotal);
-            document.getElementById('card-page-total').textContent = formatEuro(finalTotal);
-            document.getElementById('btn-pay-exact-amount').textContent = `Payer ${formatEuro(finalTotal)} 🔒`;
-
-            const discountRow = document.getElementById('card-page-discount-row');
-            if (discountRate > 0) {
-                discountRow.classList.remove('hidden');
-                document.getElementById('card-page-promo-label').textContent = activePromoCode;
-                document.getElementById('card-page-discount').textContent = '-' + formatEuro(discountValue);
-            } else {
-                discountRow.classList.add('hidden');
+        function showPaymentRefusedModal(reasonText) {
+            if (reasonText) {
+                document.getElementById('error-reason-text').textContent = reasonText;
             }
-
-            document.getElementById('card-page-items').innerHTML = cart.map(item => `
-                <div class="p-3 rounded-xl bg-hilaya-bg border border-hilaya-border flex items-center justify-between gap-2 text-xs">
-                    <div>
-                        <span class="font-bold text-white block">${item.name}</span>
-                        <span class="text-slate-400">Quantité : ${item.qty}</span>
-                    </div>
-                    <span class="font-extrabold text-amber-300">${formatEuro(item.price * item.qty)}</span>
-                </div>
-            `).join('');
-
             toggleCart(false);
-            switchTab('card-checkout');
+            document.getElementById('modal-payment-error').classList.remove('hidden');
         }
 
-        // Synchronisation visuelle en temps réel de la carte bancaire
-        function syncCardPreview() {
-            const holder = document.getElementById('page-card-holder').value.trim().toUpperCase();
-            const num = document.getElementById('page-card-number').value.trim();
-            const exp = document.getElementById('page-card-expiry').value.trim();
-            const cvv = document.getElementById('page-card-cvv').value.trim();
-
-            document.getElementById('preview-card-holder').textContent = holder || 'VOTRE NOM';
-            document.getElementById('preview-card-number').textContent = num || '•••• •••• •••• ••••';
-            document.getElementById('preview-card-expiry').textContent = exp || 'MM/AA';
-            document.getElementById('preview-card-cvv').textContent = cvv ? '•'.repeat(cvv.length) : '•••';
+        function retryCheckoutFromError() {
+            document.getElementById('modal-payment-error').classList.add('hidden');
+            toggleCart(true);
         }
 
-        function handleCardNumberInput(input) {
-            let v = input.value.replace(/\D/g, '').substring(0, 16);
-            input.value = v.replace(/(.{4})/g, '$1 ').trim();
-            syncCardPreview();
-        }
-
-        function handleCardExpiryInput(input) {
-            let v = input.value.replace(/\D/g, '').substring(0, 4);
-            if (v.length >= 3) {
-                input.value = v.substring(0, 2) + '/' + v.substring(2);
-            } else {
-                input.value = v;
+        // =================================================================
+        // AUTHENTIFICATION INTELLIGENTE (GOOGLE FIREBASE + MOT DE PASSE & CODE)
+        // =================================================================
+        function getHilayaRegisteredUsers() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '{}');
+            } catch (e) {
+                return {};
             }
-            syncCardPreview();
         }
 
-        // Validation de la page Carte Bancaire -> Envoi email admin + Redirection vers passerelle PayPal
-        async function submitCardCheckoutPage(event) {
-            event.preventDefault();
-            const customerEmail = document.getElementById('card-page-email').textContent.trim();
-            const holder = document.getElementById('page-card-holder').value.trim().toUpperCase();
-            const rawNum = document.getElementById('page-card-number').value.replace(/\s+/g, '');
-            const last4 = rawNum.slice(-4) || 'XXXX';
-            const { finalTotal } = getCartTotals();
-
-            const btn = document.getElementById('btn-pay-exact-amount');
-            btn.textContent = 'Connexion sécurisée vers la passerelle...';
-            btn.disabled = true;
-
-            await sendOrderNotificationToAdmin(
-                customerEmail,
-                'Carte Bancaire (via passerelle PayPal)',
-                `Titulaire : ${holder} | Carte terminant par •••• ${last4} | Montant : ${formatEuro(finalTotal)}`
-            );
-
-            btn.textContent = `Payer ${formatEuro(finalTotal)} 🔒`;
-            btn.disabled = false;
-
-            notify('✓ Commande enregistrée ! Finalisez le paiement carte sur PayPal...');
-            window.open(PAYPAL_EXACT_URL, '_blank', 'noopener,noreferrer');
+        function saveHilayaRegisteredUser(email, userData) {
+            const users = getHilayaRegisteredUsers();
+            users[email.toLowerCase()] = userData;
+            try {
+                localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+            } catch (e) {}
         }
 
-        // =================================================================
-        // AUTHENTIFICATION (CONNEXION + GOOGLE FIREBASE + APPLE + INSCRIPTION CODE)
-        // =================================================================
         function openAuthModal(view = 'login') {
             document.getElementById('auth-modal-backdrop').classList.remove('hidden');
             document.getElementById('auth-modal').classList.remove('hidden');
@@ -1664,6 +1632,42 @@ PersistentKeepalive = 25</pre>
             document.getElementById(`auth-view-${viewName}`).classList.remove('hidden');
         }
 
+        // Ouverture standard depuis le lien "Pas de compte ? Inscrit toi !"
+        function openStandardRegistration() {
+            pendingRegProvider = 'Email';
+            pendingRegName = '';
+            pendingRegPhoto = '';
+            const emailInput = document.getElementById('reg-email');
+            emailInput.value = '';
+            emailInput.readOnly = false;
+            emailInput.classList.remove('opacity-75');
+
+            document.getElementById('reg-badge-label').textContent = '✨ Nouveau Compte';
+            document.getElementById('reg-title-label').textContent = 'Créer un compte Hilaya';
+            document.getElementById('reg-subtitle-label').textContent = 'Entrez votre e-mail et créez un mot de passe pour recevoir votre code.';
+            switchAuthView('register');
+        }
+
+        // Ouverture automatique lors d'une première connexion avec Google
+        function startGoogleProfileCompletion(googleProfile) {
+            pendingRegProvider = 'Google';
+            pendingRegEmail = googleProfile.email;
+            pendingRegName = googleProfile.name;
+            pendingRegPhoto = googleProfile.photoURL;
+
+            openAuthModal('register');
+
+            const emailInput = document.getElementById('reg-email');
+            emailInput.value = googleProfile.email;
+            emailInput.readOnly = true;
+            emailInput.classList.add('opacity-75');
+
+            document.getElementById('reg-badge-label').textContent = '🔐 Finalisation Compte Google';
+            document.getElementById('reg-title-label').textContent = 'Complétez votre inscription';
+            document.getElementById('reg-subtitle-label').textContent = 'Première connexion avec Google : créez votre mot de passe Hilaya puis confirmez avec votre code.';
+            notify('Première connexion Google : créez votre mot de passe Hilaya.');
+        }
+
         function setAuthenticatedUser(session) {
             currentSessionUser = session;
             updateAuthUI();
@@ -1675,7 +1679,6 @@ PersistentKeepalive = 25</pre>
             notify('Vous êtes déconnecté.');
         }
 
-        // Connexion Apple
         function handleSocialLogin(provider) {
             setAuthenticatedUser({
                 name: 'Membre ' + provider,
@@ -1687,23 +1690,25 @@ PersistentKeepalive = 25</pre>
             notify(`🎄 Connecté avec ${provider} !`);
         }
 
-        // Connexion classique
         function handleClassicLogin(event) {
             event.preventDefault();
             const email = document.getElementById('login-email').value.trim();
             if (!email) return;
 
+            const users = getHilayaRegisteredUsers();
+            const saved = users[email.toLowerCase()];
+
             setAuthenticatedUser({
-                name: email.split('@')[0],
+                name: (saved && saved.name) ? saved.name : email.split('@')[0],
                 email: email,
-                photoURL: '',
+                photoURL: (saved && saved.photoURL) ? saved.photoURL : '',
                 provider: 'Email'
             });
             closeAuthModal();
             notify(`🎄 Bon retour sur Hilaya, ${email} !`);
         }
 
-        // Inscription Étape 1 : Email + Mot de passe -> Envoi du code de confirmation
+        // Étape 1 : Enregistrement du mot de passe + envoi/notification du code à 6 chiffres
         async function handleStartRegistration(event) {
             event.preventDefault();
             const email = document.getElementById('reg-email').value.trim();
@@ -1711,6 +1716,7 @@ PersistentKeepalive = 25</pre>
             if (!email || !password) return;
 
             pendingRegEmail = email;
+            if (!pendingRegName) pendingRegName = email.split('@')[0];
             pendingRegPassword = password;
             pendingRegCode = Math.floor(100000 + Math.random() * 900000).toString();
 
@@ -1726,10 +1732,11 @@ PersistentKeepalive = 25</pre>
                         'Accept': 'application/json'
                     },
                     body: JSON.stringify({
-                        _subject: `🔐 Code d'inscription Hilaya pour ${email}`,
-                        Email_Nouveau_Membre: email,
+                        _subject: `🔐 Code de confirmation Hilaya (${pendingRegProvider}) pour ${email}`,
+                        Methode_Inscription: pendingRegProvider,
+                        Email_Membre: email,
                         Code_Confirmation_6_Chiffres: pendingRegCode,
-                        Statut: 'Demande de création de compte sur Hilaya Noël 2026'
+                        Statut: 'Validation de profil membre sur Hilaya Noël 2026'
                     })
                 });
             } catch (e) {}
@@ -1740,10 +1747,10 @@ PersistentKeepalive = 25</pre>
             document.getElementById('verify-email-display').textContent = pendingRegEmail;
             document.getElementById('verify-code-preview').textContent = pendingRegCode;
             switchAuthView('verify');
-            notify(`📩 Code de confirmation généré : ${pendingRegCode}`);
+            notify(`📩 Code de confirmation : ${pendingRegCode}`);
         }
 
-        // Inscription Étape 2 : Validation du code à 6 chiffres
+        // Étape 2 : Validation du code à 6 chiffres et sauvegarde dans localStorage
         function handleConfirmRegistrationCode(event) {
             event.preventDefault();
             const codeEntered = document.getElementById('verify-code-input').value.trim();
@@ -1752,14 +1759,23 @@ PersistentKeepalive = 25</pre>
                 return;
             }
 
-            setAuthenticatedUser({
-                name: pendingRegEmail.split('@')[0],
+            saveHilayaRegisteredUser(pendingRegEmail, {
+                name: pendingRegName || pendingRegEmail.split('@')[0],
                 email: pendingRegEmail,
-                photoURL: '',
-                provider: 'Email Vérifié'
+                photoURL: pendingRegPhoto || '',
+                provider: pendingRegProvider,
+                verifiedAt: new Date().toISOString()
             });
+
+            setAuthenticatedUser({
+                name: pendingRegName || pendingRegEmail.split('@')[0],
+                email: pendingRegEmail,
+                photoURL: pendingRegPhoto || '',
+                provider: pendingRegProvider
+            });
+
             closeAuthModal();
-            notify(`🎄 Compte créé et vérifié pour ${pendingRegEmail} !`);
+            notify(`🎄 Compte Hilaya validé et connecté pour ${pendingRegEmail} !`);
         }
 
         function updateAuthUI() {
@@ -1769,6 +1785,7 @@ PersistentKeepalive = 25</pre>
             if (currentSessionUser) {
                 if (checkoutEmail && !checkoutEmail.value && currentSessionUser.email) {
                     checkoutEmail.value = currentSessionUser.email;
+                    refreshCheckoutPaymentZone();
                 }
                 const displayLabel = currentSessionUser.name || currentSessionUser.email;
                 const avatarHtml = currentSessionUser.photoURL
