@@ -3,26 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hilaya — Édition Spéciale Noël 2026</title>
+  <title>Hilaya — Cybersécurité, Discord & VPN • Édition Noël 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
 
   <!-- PayPal Live SDK (Cartes Bancaires 3D Secure + PayPal) -->
   <script src="https://www.paypal.com/sdk/js?client-id=BAAKUcH_HNdKgOO0an29YD7ChpWy6e7MvWuddpGKYB68xWgbG4gBtgl_qhlDBJGpV5kimjVtoYJK-PtKqg&currency=EUR&intent=capture&enable-funding=card"></script>
 
   <style>
     :root {
-      --bg-dark: #060913;
-      --bg-card: rgba(15, 22, 40, 0.78);
-      --bg-card-hover: rgba(22, 32, 58, 0.92);
+      --bg-void: #04070f;
+      --bg-surface: rgba(11, 17, 32, 0.78);
+      --bg-surface-strong: rgba(15, 23, 42, 0.94);
       --gold: #f5c542;
+      --gold-soft: rgba(245, 197, 66, 0.16);
       --gold-glow: rgba(245, 197, 66, 0.35);
-      --red-xmas: #e63946;
-      --green-xmas: #2ec4b6;
+      --cyber: #10b981;
+      --cyber-soft: rgba(16, 185, 129, 0.14);
+      --red-xmas: #ef4444;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border-glass: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(245, 197, 66, 0.35);
     }
 
     * {
@@ -37,34 +40,38 @@
     }
 
     body {
-      background: radial-gradient(circle at top center, #111b36 0%, #060913 60%, #03050a 100%);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(245, 197, 66, 0.12), transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08), transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Neige animée */
+    /* Neige légère */
     #snow-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 1;
     }
 
-    /* Bannière défilante Noël 2026 */
+    /* Ruban supérieur Noël 2026 + Sécurité */
     .top-banner {
-      background: linear-gradient(90deg, #991b1b, #b91c1c, #d97706, #b91c1c, #991b1b);
-      background-size: 200% 200%;
-      animation: gradientShift 6s ease infinite;
-      color: #fff;
-      padding: 10px 16px;
+      background: linear-gradient(90deg, #090e1c, #18233c, #090e1c);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.25);
+      color: #f8fafc;
+      padding: 9px 16px;
       text-align: center;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 500;
       position: relative;
       z-index: 20;
       display: flex;
@@ -72,46 +79,42 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    }
-
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
     }
 
     .promo-pill {
-      background: rgba(0, 0, 0, 0.35);
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--gold-soft);
       border: 1px dashed var(--gold);
       color: var(--gold);
-      padding: 4px 12px;
+      padding: 3px 12px;
       border-radius: 999px;
-      font-weight: 800;
+      font-weight: 700;
+      font-size: 0.82rem;
       cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-      user-select: none;
+      transition: all 0.2s ease;
     }
 
     .promo-pill:hover {
-      transform: scale(1.05);
-      background: rgba(0, 0, 0, 0.55);
+      background: var(--gold);
+      color: #04070f;
+      transform: scale(1.04);
     }
 
-    /* Navigation */
+    /* Header verre dépoli */
     header {
       position: sticky;
       top: 0;
       z-index: 15;
-      background: rgba(6, 9, 19, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-glass);
-      padding: 14px 5%;
+      background: rgba(4, 7, 15, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 6%;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
       flex-wrap: wrap;
-      gap: 12px;
     }
 
     .brand {
@@ -120,13 +123,26 @@
       gap: 10px;
       text-decoration: none;
       color: #fff;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 900;
       letter-spacing: -0.5px;
     }
 
+    .brand-shield {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #04070f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 0 18px var(--gold-glow);
+    }
+
     .brand span {
-      background: linear-gradient(135deg, #fff 20%, var(--gold) 100%);
+      background: linear-gradient(135deg, #ffffff 30%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -134,7 +150,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
@@ -142,13 +158,13 @@
       color: var(--text-muted);
       text-decoration: none;
       font-weight: 500;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: color 0.2s;
       cursor: pointer;
     }
 
     .nav-links a:hover {
-      color: var(--gold);
+      color: #fff;
     }
 
     .nav-actions {
@@ -162,46 +178,54 @@
       border-radius: 12px;
       border: none;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      text-decoration: none;
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, #f5c542, #e09f1f);
-      color: #090d16;
-      box-shadow: 0 4px 18px var(--gold-glow);
+      background: linear-gradient(135deg, #f5c542, #eab308);
+      color: #04070f;
+      box-shadow: 0 6px 20px rgba(245, 197, 66, 0.28);
     }
 
     .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(245, 197, 66, 0.55);
+      box-shadow: 0 10px 28px rgba(245, 197, 66, 0.45);
     }
 
     .btn-glass {
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
-      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      border: 1px solid var(--border);
     }
 
     .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
     }
 
     .btn-red {
-      background: linear-gradient(135deg, #e63946, #b91c1c);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #fff;
-      box-shadow: 0 4px 16px rgba(230, 57, 70, 0.35);
     }
 
-    .btn-red:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(230, 57, 70, 0.5);
+    /* Animations d'apparition au défilement */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Hero Section */
@@ -209,58 +233,81 @@
       position: relative;
       z-index: 5;
       text-align: center;
-      padding: 70px 5% 50px;
-      max-width: 1100px;
+      padding: 78px 6% 52px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
-    .xmas-badge {
+    .security-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(245, 197, 66, 0.12);
-      border: 1px solid rgba(245, 197, 66, 0.35);
-      color: var(--gold);
-      padding: 7px 18px;
+      background: var(--cyber-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      padding: 6px 16px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       margin-bottom: 22px;
-      animation: pulseGlow 3s infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 12px rgba(245, 197, 66, 0.15); }
-      50% { box-shadow: 0 0 24px rgba(245, 197, 66, 0.4); }
+      letter-spacing: 0.3px;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-size: clamp(2.2rem, 5vw, 3.85rem);
       font-weight: 900;
-      line-height: 1.12;
-      margin-bottom: 18px;
-      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1.2px;
     }
 
-    .hero h1 .highlight {
-      background: linear-gradient(135deg, var(--gold), #ff8fa3, var(--gold));
+    .hero h1 .gold-text {
+      background: linear-gradient(135deg, #fff 10%, var(--gold) 55%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 1.1rem;
-      max-width: 680px;
-      margin: 0 auto 30px;
-      line-height: 1.6;
+      font-size: 1.08rem;
+      max-width: 660px;
+      margin: 0 auto 32px;
+      line-height: 1.65;
     }
 
-    .hero-buttons {
+    .hero-cta {
       display: flex;
       gap: 14px;
       justify-content: center;
       flex-wrap: wrap;
+      margin-bottom: 42px;
+    }
+
+    /* Barre de confiance Cybersécurité */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .trust-item span.icon {
+      color: var(--cyber);
+      font-size: 1.1rem;
     }
 
     /* Sections */
@@ -269,26 +316,27 @@
       z-index: 5;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 50px 5%;
+      padding: 56px 6%;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 42px;
     }
 
     .section-header h2 {
-      font-size: 2rem;
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
       font-weight: 800;
       margin-bottom: 10px;
+      letter-spacing: -0.5px;
     }
 
     .section-header p {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
-    /* Grille des 8 Packs */
+    /* Grille des Packs */
     .packs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
@@ -296,158 +344,197 @@
     }
 
     .pack-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 20px;
-      padding: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
       overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .pack-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(245, 197, 66, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s;
+      pointer-events: none;
     }
 
     .pack-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(245, 197, 66, 0.45);
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+      transform: translateY(-7px);
+      border-color: var(--border-glow);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .pack-card:hover::before {
+      opacity: 1;
     }
 
     .pack-card.featured {
-      border: 1px solid rgba(245, 197, 66, 0.55);
-      background: linear-gradient(180deg, rgba(245, 197, 66, 0.08) 0%, rgba(15, 22, 40, 0.9) 100%);
+      border-color: rgba(245, 197, 66, 0.45);
+      background: linear-gradient(180deg, rgba(245, 197, 66, 0.07) 0%, rgba(11, 17, 32, 0.92) 100%);
     }
 
-    .pack-tag {
+    .pack-badge {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      background: var(--red-xmas);
-      color: #fff;
+      top: 16px;
+      right: 16px;
       font-size: 0.72rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    .pack-tag.gold-tag {
-      background: var(--gold);
-      color: #090d16;
+    .pack-badge.gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(245, 197, 66, 0.4);
     }
 
     .pack-icon {
-      font-size: 2.1rem;
-      margin-bottom: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 16px;
     }
 
     .pack-title {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       margin-bottom: 6px;
     }
 
     .pack-price {
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 900;
       color: var(--gold);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .pack-price span {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       font-weight: 500;
     }
 
     .pack-features {
       list-style: none;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      font-size: 0.9rem;
+      gap: 10px;
+      font-size: 0.89rem;
       color: #cbd5e1;
     }
 
-    .pack-features li::before {
-      content: "✦ ";
-      color: var(--gold);
-      font-weight: bold;
+    .pack-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
     }
 
-    /* Section VIP & Guide WireGuard */
-    .info-cards {
+    .pack-features li::before {
+      content: "✓";
+      color: var(--cyber);
+      font-weight: 900;
+    }
+
+    /* Section Sécurité, VIP & Guide VPN */
+    .security-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
     }
 
-    .glass-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
+    .info-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.3s;
     }
 
-    .glass-panel h3 {
-      font-size: 1.35rem;
+    .info-panel:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .info-panel h3 {
+      font-size: 1.28rem;
       font-weight: 800;
-      margin-bottom: 12px;
-      color: var(--gold);
+      margin-bottom: 14px;
+      color: #fff;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .step-list {
+    .info-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      color: #cbd5e1;
-      font-size: 0.94rem;
-      line-height: 1.5;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.55;
     }
 
-    .step-list li strong {
-      color: #fff;
+    .info-list strong {
+      color: #f8fafc;
     }
 
-    /* Zone Panier & Paiement Réel */
-    .checkout-wrapper {
-      background: linear-gradient(145deg, rgba(16, 24, 46, 0.92), rgba(9, 13, 26, 0.96));
-      border: 1px solid rgba(245, 197, 66, 0.35);
+    /* Zone Panier & Checkout */
+    .checkout-box {
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-glow);
       border-radius: 24px;
       padding: 32px;
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
     .cart-items {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
     .cart-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.035);
       padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      border: 1px solid var(--border);
     }
 
     .remove-btn {
-      background: rgba(230, 57, 70, 0.18);
-      color: #ff6b6b;
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
       border: none;
-      padding: 5px 10px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 700;
@@ -459,7 +546,7 @@
 
     .input-group label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       margin-bottom: 6px;
       font-weight: 600;
@@ -469,16 +556,17 @@
       width: 100%;
       padding: 12px 15px;
       border-radius: 12px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border-glass);
+      background: rgba(4, 7, 15, 0.7);
+      border: 1px solid var(--border);
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .input-field:focus {
       border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.12);
     }
 
     .promo-row {
@@ -487,9 +575,10 @@
     }
 
     .totals-box {
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 14px;
-      padding: 16px;
+      background: rgba(4, 7, 15, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
       margin: 18px 0;
       display: flex;
       flex-direction: column;
@@ -499,38 +588,26 @@
     .total-line {
       display: flex;
       justify-content: space-between;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
     }
 
     .total-line.grand {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--gold);
-      border-top: 1px solid var(--border-glass);
+      border-top: 1px solid var(--border);
       padding-top: 10px;
       margin-top: 4px;
     }
 
-    #paypal-button-container {
-      margin-top: 16px;
-      min-height: 48px;
-    }
-
-    .secure-note {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 12px;
-    }
-
-    /* Modales (Connexion, Paiement Accepté, Paiement Refusé, CGV) */
+    /* Modales */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 10, 0.82);
-      backdrop-filter: blur(8px);
-      z-index: 50;
+      background: rgba(2, 4, 10, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
@@ -539,23 +616,23 @@
 
     .modal-overlay.active {
       display: flex;
-      animation: fadeIn 0.25s ease;
+      animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.96); }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1); }
     }
 
     .modal-box {
-      background: #0d1426;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0b1121;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 24px;
       padding: 28px;
       width: 100%;
       max-width: 440px;
       position: relative;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.8);
       text-align: center;
     }
 
@@ -563,7 +640,7 @@
       position: absolute;
       top: 16px;
       right: 16px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
       border: none;
       color: #fff;
       width: 32px;
@@ -574,34 +651,34 @@
     }
 
     .status-icon {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       margin: 0 auto 16px;
     }
 
     .status-success {
-      background: rgba(46, 196, 182, 0.18);
-      border: 2px solid #2ec4b6;
-      color: #2ec4b6;
-      box-shadow: 0 0 30px rgba(46, 196, 182, 0.35);
+      background: rgba(16, 185, 129, 0.16);
+      border: 2px solid var(--cyber);
+      color: var(--cyber);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.3);
     }
 
     .status-error {
-      background: rgba(230, 57, 70, 0.18);
-      border: 2px solid #e63946;
-      color: #e63946;
-      box-shadow: 0 0 30px rgba(230, 57, 70, 0.35);
+      background: rgba(239, 68, 68, 0.16);
+      border: 2px solid var(--red-xmas);
+      color: var(--red-xmas);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.3);
     }
 
     .google-btn {
       width: 100%;
       background: #fff;
-      color: #111827;
+      color: #0f172a;
       padding: 12px;
       border-radius: 12px;
       font-weight: 700;
@@ -611,8 +688,8 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      font-size: 0.95rem;
-      margin-bottom: 16px;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
       transition: transform 0.2s;
     }
 
@@ -625,7 +702,7 @@
       align-items: center;
       gap: 10px;
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       margin: 14px 0;
     }
 
@@ -633,157 +710,276 @@
       content: "";
       flex: 1;
       height: 1px;
-      background: var(--border-glass);
+      background: var(--border);
     }
 
-    /* Widget Chat IA Support 24h/24 avec Bulles Animées */
-    .chat-launcher {
+    /* ============================================================
+       MASCOTTE IA NOIRE AVEC YEUX QUI SUIVENT LE MESSAGE
+       ============================================================ */
+    .mascot-launcher {
       position: fixed;
       bottom: 22px;
       right: 22px;
-      z-index: 45;
-      background: linear-gradient(135deg, var(--gold), #e09f1f);
-      color: #090d16;
-      border: none;
+      z-index: 50;
+      background: #070a12;
+      border: 1.5px solid rgba(245, 197, 66, 0.55);
       border-radius: 999px;
-      padding: 14px 20px;
-      font-weight: 800;
-      font-size: 0.95rem;
+      padding: 10px 18px 10px 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(245, 197, 66, 0.45);
       display: flex;
       align-items: center;
-      gap: 10px;
-      transition: transform 0.25s;
+      gap: 11px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 20px rgba(245, 197, 66, 0.2);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
     }
 
-    .chat-launcher:hover {
-      transform: scale(1.05);
+    .mascot-launcher:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 197, 66, 0.35);
     }
 
-    .online-dot {
-      width: 10px;
-      height: 10px;
-      background: #10b981;
+    /* Corps de la mascotte noire */
+    .black-mascot {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      box-shadow: 0 0 8px #10b981;
-      animation: blinkDot 1.5s infinite;
+      background: radial-gradient(circle at 30% 25%, #262b38 0%, #090b10 70%, #000000 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.9), 0 4px 12px rgba(0, 0, 0, 0.6);
+      flex-shrink: 0;
+      animation: mascotFloat 3.2s ease-in-out infinite;
     }
 
-    @keyframes blinkDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(1.25); }
+    /* Petites oreilles / antennes cyber de la mascotte noire */
+    .black-mascot::before,
+    .black-mascot::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      width: 10px;
+      height: 12px;
+      background: #0c0f17;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 50% 50% 20% 20%;
+      z-index: -1;
     }
 
+    .black-mascot::before {
+      left: 5px;
+      transform: rotate(-18deg);
+    }
+
+    .black-mascot::after {
+      right: 5px;
+      transform: rotate(18deg);
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .mascot-eyes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease-out;
+    }
+
+    .eye {
+      width: 9px;
+      height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+      animation: eyeBlink 4.5s infinite;
+    }
+
+    .pupil {
+      width: 5px;
+      height: 6px;
+      background: #05070c;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 2px;
+      transition: transform 0.1s ease-out;
+    }
+
+    .pupil::after {
+      content: "";
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px;
+      left: 1px;
+    }
+
+    @keyframes eyeBlink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.08); }
+    }
+
+    /* Fenêtre Chat IA épurée (sans boutons suggérés en bas) */
     .chat-window {
       position: fixed;
-      bottom: 84px;
+      bottom: 86px;
       right: 22px;
-      width: 360px;
+      width: 375px;
       max-width: calc(100vw - 32px);
-      height: 490px;
-      max-height: calc(100vh - 110px);
-      background: #0b1121;
-      border: 1px solid rgba(245, 197, 66, 0.4);
-      border-radius: 22px;
-      z-index: 46;
+      height: 510px;
+      max-height: calc(100vh - 115px);
+      background: rgba(8, 12, 23, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 24px;
+      z-index: 52;
       display: none;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85);
     }
 
     .chat-window.open {
       display: flex;
-      animation: slideUpChat 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: chatOpen 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes slideUpChat {
-      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    @keyframes chatOpen {
+      from { opacity: 0; transform: translateY(18px) scale(0.95); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .chat-header {
-      background: linear-gradient(135deg, #16213e, #0f172a);
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-glass);
+      background: linear-gradient(135deg, #0d1324, #070a13);
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .chat-header-info {
+    .chat-header-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .chat-avatar {
-      width: 38px;
-      height: 38px;
+    /* Grande mascotte noire dans l'en-tête du chat qui regarde le texte */
+    .header-mascot {
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold), var(--red-xmas));
+      background: radial-gradient(circle at 30% 25%, #2b3142 0%, #080a0f 72%, #000000 100%);
+      border: 1.5px solid rgba(245, 197, 66, 0.45);
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), 0 0 14px rgba(245, 197, 66, 0.15);
+    }
+
+    .header-mascot::before,
+    .header-mascot::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      width: 12px;
+      height: 14px;
+      background: #0a0d14;
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 50% 50% 20% 20%;
+      z-index: -1;
+    }
+
+    .header-mascot::before { left: 6px; transform: rotate(-20deg); }
+    .header-mascot::after { right: 6px; transform: rotate(20deg); }
+
+    .header-mascot .eye {
+      width: 11px;
+      height: 14px;
+    }
+
+    .header-mascot .pupil {
+      width: 6px;
+      height: 7px;
+      top: 4px;
+      left: 2.5px;
+    }
+
+    .header-mascot.thinking .eye {
+      box-shadow: 0 0 12px var(--gold);
+      background: #fef08a;
     }
 
     .chat-messages {
       flex: 1;
-      padding: 16px;
+      padding: 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      scroll-behavior: smooth;
     }
 
-    /* Bulles de chat animées */
+    /* Bulles de messages animées */
     .bubble {
-      max-width: 82%;
-      padding: 11px 15px;
-      border-radius: 18px;
-      font-size: 0.9rem;
-      line-height: 1.45;
-      animation: bubblePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      transform-origin: bottom left;
+      max-width: 84%;
+      padding: 12px 16px;
+      border-radius: 20px;
+      font-size: 0.91rem;
+      line-height: 1.5;
+      animation: bubbleSpring 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       word-wrap: break-word;
     }
 
-    @keyframes bubblePop {
-      0% { opacity: 0; transform: scale(0.75) translateY(10px); }
+    @keyframes bubbleSpring {
+      0% { opacity: 0; transform: scale(0.78) translateY(10px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .bubble.ai {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       color: #f1f5f9;
       align-self: flex-start;
-      border-bottom-left-radius: 4px;
+      border-bottom-left-radius: 5px;
+      transform-origin: bottom left;
     }
 
     .bubble.user {
-      background: linear-gradient(135deg, var(--gold), #e09f1f);
-      color: #090d16;
+      background: linear-gradient(135deg, var(--gold), #eab308);
+      color: #04070f;
       font-weight: 600;
       align-self: flex-end;
-      border-bottom-right-radius: 4px;
+      border-bottom-right-radius: 5px;
       transform-origin: bottom right;
+      box-shadow: 0 4px 14px rgba(245, 197, 66, 0.25);
     }
 
-    /* Petites bulles qui rebondissent (Typing indicator) */
+    /* Petites bulles animées quand la mascotte écrit */
     .typing-bubble {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: rgba(245, 197, 66, 0.12);
-      border: 1px solid rgba(245, 197, 66, 0.3);
-      padding: 12px 16px;
-      border-radius: 18px;
-      border-bottom-left-radius: 4px;
+      gap: 6px;
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px solid rgba(245, 197, 66, 0.28);
+      padding: 13px 18px;
+      border-radius: 20px;
+      border-bottom-left-radius: 5px;
       align-self: flex-start;
-      animation: bubblePop 0.25s ease forwards;
+      animation: bubbleSpring 0.25s ease forwards;
     }
 
     .typing-dot {
@@ -791,97 +987,88 @@
       height: 8px;
       border-radius: 50%;
       background: var(--gold);
-      animation: bounceBubble 1.3s infinite ease-in-out both;
+      animation: dotBounce 1.25s infinite ease-in-out both;
     }
 
     .typing-dot:nth-child(1) { animation-delay: -0.32s; }
     .typing-dot:nth-child(2) { animation-delay: -0.16s; }
     .typing-dot:nth-child(3) { animation-delay: 0s; }
 
-    @keyframes bounceBubble {
-      0%, 80%, 100% { transform: scale(0.45); opacity: 0.4; }
-      40% { transform: scale(1.15); opacity: 1; }
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: translateY(0) scale(0.55); opacity: 0.45; }
+      40% { transform: translateY(-5px) scale(1.15); opacity: 1; }
     }
 
-    .quick-chips {
+    .chat-input-area {
+      padding: 12px 14px;
+      background: #050811;
+      border-top: 1px solid var(--border);
       display: flex;
-      gap: 6px;
-      padding: 8px 12px;
-      overflow-x: auto;
-      border-top: 1px solid var(--border-glass);
-      background: rgba(255, 255, 255, 0.02);
+      align-items: center;
+      gap: 9px;
     }
 
-    .chip {
-      background: rgba(245, 197, 66, 0.12);
-      border: 1px solid rgba(245, 197, 66, 0.3);
-      color: var(--gold);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .chip:hover {
-      background: rgba(245, 197, 66, 0.25);
-    }
-
-    .chat-input-bar {
-      display: flex;
-      padding: 10px;
-      gap: 8px;
-      border-top: 1px solid var(--border-glass);
-      background: #080d1a;
-    }
-
-    .chat-input-bar input {
+    .chat-input-area input {
       flex: 1;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-glass);
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
       color: #fff;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       outline: none;
+      transition: border-color 0.2s;
     }
 
-    .chat-send {
-      background: var(--gold);
-      color: #090d16;
+    .chat-input-area input:focus {
+      border-color: var(--gold);
+    }
+
+    .chat-send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #eab308);
+      color: #04070f;
       border: none;
-      border-radius: 12px;
-      padding: 0 14px;
-      font-weight: 800;
+      font-weight: 900;
+      font-size: 1rem;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .chat-send-btn:hover {
+      transform: scale(1.06);
     }
 
     footer {
       position: relative;
       z-index: 5;
       text-align: center;
-      padding: 35px 5%;
-      border-top: 1px solid var(--border-glass);
+      padding: 36px 6%;
+      border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.88rem;
-      margin-top: 40px;
+      font-size: 0.86rem;
+      margin-top: 48px;
     }
 
     .toast {
       position: fixed;
-      top: 75px;
+      top: 76px;
       left: 50%;
       transform: translateX(-50%);
-      background: #10b981;
+      background: #0f172a;
+      border: 1px solid var(--cyber);
       color: #fff;
       padding: 10px 22px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.9rem;
-      z-index: 60;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      font-size: 0.88rem;
+      z-index: 70;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
       display: none;
     }
   </style>
@@ -890,20 +1077,22 @@
   <canvas id="snow-canvas"></canvas>
   <div id="toast" class="toast"></div>
 
-  <!-- Bannière Promo Noël 2026 -->
+  <!-- Ruban Noël 2026 -->
   <div class="top-banner">
-    <span>🎄 ÉDITION SPÉCIALE NOËL 2026 : -10 % immédiats sur toute la boutique avec le code</span>
+    <span>🛡️ Cybersécurité & Édition Noël 2026 : -10 % sur toute la boutique avec le code</span>
     <span class="promo-pill" onclick="copyPromo()">NÖEL2026 📋</span>
   </div>
 
-  <!-- Header -->
+  <!-- Navigation -->
   <header>
-    <a href="#" class="brand">❄️ <span>HILAYA</span></a>
+    <a href="#" class="brand">
+      <div class="brand-shield">🛡️</div>
+      <span>HILAYA</span>
+    </a>
     <nav class="nav-links">
-      <a href="#packs">Nos Packs</a>
-      <a href="#vip">Espace VIP</a>
-      <a href="#vpn-guide">Guide VPN</a>
-      <a onclick="openModal('cgv-modal')">CGV</a>
+      <a href="#packs">Solutions & Packs</a>
+      <a href="#security">Sécurité & VPN</a>
+      <a onclick="openModal('cgv-modal')">CGV & Remboursements</a>
     </nav>
     <div class="nav-actions">
       <button id="auth-btn" class="btn btn-glass" onclick="openModal('auth-modal')">👤 Connexion</button>
@@ -912,70 +1101,74 @@
   </header>
 
   <!-- Hero -->
-  <div class="hero">
-    <div class="xmas-badge">✨ Collection Exclusive Hiver & Noël 2026</div>
-    <h1>Propulsez votre serveur et votre sécurité avec <span class="highlight">Hilaya</span></h1>
-    <p>Découvrez nos 8 packs professionnels : sécurité Discord anti-raid, configurations complètes, optimisation et accès VPN WireGuard ultra-rapide. Livraison numérique rapide et support 24h/24.</p>
-    <div class="hero-buttons">
-      <a href="#packs" class="btn btn-gold">🎁 Découvrir les 8 Packs</a>
-      <button class="btn btn-glass" onclick="toggleChat()">💬 Support IA 24h/24</button>
+  <div class="hero reveal">
+    <div class="security-pill">🔒 Infrastructure Chiffrée • Édition Spéciale Noël 2026</div>
+    <h1>Protégez vos communautés et vos connexions avec <span class="gold-text">Hilaya</span></h1>
+    <p>Solutions professionnelles de sécurité Discord anti-raid, configurations sur mesure et accès VPN WireGuard haute vitesse. Paiement sécurisé 3D Secure et assistance IA disponible 24h/24.</p>
+    <div class="hero-cta">
+      <a href="#packs" class="btn btn-gold">Découvrir les 8 Packs</a>
+      <button class="btn btn-glass" onclick="toggleChat()">Parler à l'assistant IA</button>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-item"><span class="icon">🛡️</span> Protection Anti-Raid Certifiée</div>
+      <div class="trust-item"><span class="icon">🔐</span> Paiement 3D Secure & PayPal</div>
+      <div class="trust-item"><span class="icon">⚡</span> VPN WireGuard Zero-Log</div>
+      <div class="trust-item"><span class="icon">💬</span> Mascotte IA Support 24h/24</div>
     </div>
   </div>
 
   <!-- Catalogue des 8 Packs -->
-  <section id="packs">
+  <section id="packs" class="reveal">
     <div class="section-header">
-      <h2>🎄 Nos 8 Packs Hilaya — Noël 2026</h2>
-      <p>Ajoutez vos packs au panier et profitez de -10 % avec le code <strong>NÖEL2026</strong></p>
+      <h2>Nos 8 Packs Sécurité & Performance</h2>
+      <p>Ajoutez vos packs au panier et appliquez le code <strong>NÖEL2026</strong> pour bénéficier de -10 %</p>
     </div>
-
     <div class="packs-grid" id="packs-container"></div>
   </section>
 
-  <!-- Espace VIP & Guide VPN WireGuard -->
-  <section id="vip">
-    <div class="info-cards">
-      <div class="glass-panel">
+  <!-- Section Sécurité, VIP & VPN -->
+  <section id="security" class="reveal">
+    <div class="security-grid">
+      <div class="info-panel">
         <h3>👑 Espace Membre VIP Hilaya</h3>
-        <ul class="step-list">
-          <li><strong>Accès prioritaire :</strong> Recevez toutes les mises à jour de sécurité Discord 2026 avant tout le monde.</li>
-          <li><strong>Support dédié 24/7 :</strong> Assistance directe par notre IA Hilaya et suivi prioritaire par e-mail.</li>
-          <li><strong>Avantages Noël :</strong> Cumulez le code <strong>NÖEL2026</strong> sur les packs VIP et VPN.</li>
+        <ul class="info-list">
+          <li><strong>Veille Sécurité 2026 :</strong> Accès prioritaire aux correctifs et configurations anti-raid Discord dès leur sortie.</li>
+          <li><strong>Suivi Dédié :</strong> Assistance directe par e-mail (kykylebondi494@gmail.com) et accompagnement prioritaire.</li>
+          <li><strong>Offre Cumulable :</strong> Le code <strong>NÖEL2026</strong> s'applique également sur l'accès VIP Intégral.</li>
         </ul>
       </div>
 
-      <div class="glass-panel" id="vpn-guide">
-        <h3>🛡️ Guide d'installation VPN WireGuard</h3>
-        <ul class="step-list">
-          <li><strong>1. Téléchargez WireGuard :</strong> Disponible gratuitement sur Android, iOS, Windows et Mac.</li>
-          <li><strong>2. Importez votre clé :</strong> Après validation de votre commande Pack VPN, vous recevez votre fichier <code>.conf</code> et QR Code sécurisé.</li>
-          <li><strong>3. Activez en 1 clic :</strong> Chiffrement haute vitesse sans perte de ping pour vos sessions et jeux.</li>
+      <div class="info-panel">
+        <h3>🌐 Protocole VPN WireGuard</h3>
+        <ul class="info-list">
+          <li><strong>Chiffrement Moderne :</strong> Basé sur la cryptographie de pointe WireGuard pour une latence minimale en jeu et navigation.</li>
+          <li><strong>Clé Unique par Client :</strong> Chaque commande reçoit sa propre configuration <code>.conf</code> et son QR code dédié.</li>
+          <li><strong>Compatibilité Totale :</strong> Fonctionne en 1 clic sur Android, iOS, Windows et macOS via l'application officielle WireGuard.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Panier & Paiement Sécurisé (PayPal Live + Carte Bancaire 3D Secure) -->
-  <section id="checkout">
+  <!-- Checkout Sécurisé -->
+  <section id="checkout" class="reveal">
     <div class="section-header">
-      <h2>💳 Finaliser votre commande</h2>
-      <p>Paiement réel sécurisé par Carte Bancaire (3D Secure / Revolut / Visa / Mastercard) ou PayPal</p>
+      <h2>Finaliser votre commande</h2>
+      <p>Paiement réel protégé par vérification bancaire 3D Secure (Revolut, Visa, Mastercard) ou PayPal</p>
     </div>
 
-    <div class="checkout-wrapper">
-      <div id="cart-list" class="cart-items">
-        <p style="color: var(--text-muted); text-align: center;">Votre panier est vide. Sélectionnez un pack ci-dessus.</p>
-      </div>
+    <div class="checkout-box">
+      <div id="cart-list" class="cart-items"></div>
 
       <div class="input-group">
-        <label for="customer-email">Votre adresse e-mail (pour recevoir vos accès et votre reçu) *</label>
+        <label for="customer-email">Adresse e-mail de livraison *</label>
         <input type="email" id="customer-email" class="input-field" placeholder="exemple@gmail.com" oninput="refreshPayPalButtons()" />
       </div>
 
       <div class="input-group">
-        <label for="promo-input">Code promo Noël 2026</label>
+        <label for="promo-input">Code promotionnel</label>
         <div class="promo-row">
-          <input type="text" id="promo-input" class="input-field" placeholder="Entrez NÖEL2026" />
+          <input type="text" id="promo-input" class="input-field" placeholder="NÖEL2026" />
           <button class="btn btn-glass" onclick="applyPromo()">Appliquer</button>
         </div>
       </div>
@@ -985,35 +1178,34 @@
           <span>Sous-total</span>
           <span id="subtotal-price">0,00 €</span>
         </div>
-        <div class="total-line" id="discount-row" style="display: none; color: #2ec4b6;">
-          <span>Réduction Noël (NÖEL2026 -10%)</span>
+        <div class="total-line" id="discount-row" style="display: none; color: var(--cyber);">
+          <span>Remise Noël (NÖEL2026 -10%)</span>
           <span id="discount-amount">-0,00 €</span>
         </div>
         <div class="total-line grand">
-          <span>Total à payer</span>
+          <span>Total TTC</span>
           <span id="total-price">0,00 €</span>
         </div>
       </div>
 
-      <!-- Boutons officiels PayPal & Carte Bancaire -->
       <div id="paypal-button-container"></div>
-      <p class="secure-note">🔒 Transaction chiffrée SSL • Vérification bancaire 3D Secure prise en charge • Confirmation instantanée</p>
+      <p style="text-align:center; font-size:0.8rem; color:var(--text-muted); margin-top:12px;">
+        🔒 Connexion chiffrée TLS • Validation 3D Secure supportée • Reçu immédiat
+      </p>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
-    <p>© 2026 <strong>Hilaya Store</strong> — Tous droits réservés • Assistance : kykylebondi494@gmail.com</p>
+    <p>© 2026 <strong>Hilaya</strong> — Cybersécurité, Discord & VPN • Contact : kykylebondi494@gmail.com</p>
   </footer>
 
-  <!-- Modale Connexion / Inscription Google + Code -->
+  <!-- Modale Connexion / Inscription -->
   <div id="auth-modal" class="modal-overlay">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('auth-modal')">×</button>
-      <h3 style="font-size: 1.4rem; margin-bottom: 8px;">❄️ Espace Client Hilaya</h3>
-      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;">Connectez-vous avec Google ou créez votre accès sécurisé</p>
+      <h3 style="font-size: 1.38rem; margin-bottom: 6px;">🔐 Espace Client Hilaya</h3>
+      <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 18px;">Authentification sécurisée par Google ou code e-mail</p>
 
-      <!-- Étape 1 : Choix Google ou Email -->
       <div id="auth-step-1">
         <button class="google-btn" onclick="loginWithGoogle()">
           <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google" />
@@ -1029,26 +1221,23 @@
         <button class="btn btn-gold" style="width: 100%;" onclick="startEmailFlow()">Continuer →</button>
       </div>
 
-      <!-- Étape 2 : Création de mot de passe (nouveau compte Google ou Email) -->
       <div id="auth-step-2" style="display: none; text-align: left;">
-        <p id="step2-info" style="color: var(--gold); font-size: 0.88rem; margin-bottom: 12px;"></p>
+        <p id="step2-info" style="color: var(--gold); font-size: 0.86rem; margin-bottom: 12px;"></p>
         <div class="input-group">
-          <label>Créez votre mot de passe Hilaya</label>
-          <input type="password" id="reg-password" class="input-field" placeholder="Minimum 6 caractères" />
+          <label>Définir votre mot de passe</label>
+          <input type="password" id="reg-password" class="input-field" placeholder="6 caractères minimum" />
         </div>
-        <button class="btn btn-gold" style="width: 100%;" onclick="sendVerificationCode()">Recevoir mon code de sécurité</button>
+        <button class="btn btn-gold" style="width: 100%;" onclick="sendVerificationCode()">Générer le code de sécurité</button>
       </div>
 
-      <!-- Étape 3 : Validation du code à 6 chiffres -->
       <div id="auth-step-3" style="display: none; text-align: left;">
-        <p style="color: #2ec4b6; font-size: 0.88rem; margin-bottom: 12px;">
-          Un code de vérification à 6 chiffres a été généré et transmis pour valider votre compte.
+        <p style="color: var(--cyber); font-size: 0.86rem; margin-bottom: 12px;">
+          Saisissez le code à 6 chiffres généré pour activer votre accès sécurisé :
         </p>
         <div class="input-group">
-          <label>Entrez le code à 6 chiffres</label>
-          <input type="text" id="reg-code" class="input-field" maxlength="6" placeholder="Ex: 482910" style="text-align: center; letter-spacing: 6px; font-weight: 800; font-size: 1.2rem;" />
+          <input type="text" id="reg-code" class="input-field" maxlength="6" placeholder="000000" style="text-align: center; letter-spacing: 6px; font-weight: 800; font-size: 1.2rem; font-family: 'JetBrains Mono', monospace;" />
         </div>
-        <button class="btn btn-gold" style="width: 100%;" onclick="verifyRegistrationCode()">Valider et me connecter</button>
+        <button class="btn btn-gold" style="width: 100%;" onclick="verifyRegistrationCode()">Valider mon compte</button>
       </div>
     </div>
   </div>
@@ -1058,14 +1247,14 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('success-modal')">×</button>
       <div class="status-icon status-success">✓</div>
-      <h2 style="color: #2ec4b6; font-size: 1.65rem; font-weight: 900; margin-bottom: 8px;">PAIEMENT ACCEPTÉ</h2>
-      <p style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 16px;">Merci pour votre commande sur <strong>Hilaya</strong> ! Votre paiement a bien été validé par votre banque.</p>
-      <div style="background: rgba(255,255,255,0.05); padding: 14px; border-radius: 14px; text-align: left; font-size: 0.88rem; margin-bottom: 18px;">
-        <div><strong>Transaction :</strong> <span id="tx-id" style="color: var(--gold);"></span></div>
-        <div><strong>Montant payé :</strong> <span id="tx-amount"></span></div>
-        <div><strong>E-mail client :</strong> <span id="tx-email"></span></div>
+      <h2 style="color: var(--cyber); font-size: 1.6rem; font-weight: 900; margin-bottom: 8px;">PAIEMENT ACCEPTÉ</h2>
+      <p style="color: #cbd5e1; font-size: 0.92rem; margin-bottom: 16px;">Votre transaction a été approuvée. Vos accès sont en cours d'envoi.</p>
+      <div style="background: rgba(255,255,255,0.04); padding: 14px; border-radius: 14px; text-align: left; font-size: 0.86rem; margin-bottom: 18px; border: 1px solid var(--border);">
+        <div><strong>Référence :</strong> <span id="tx-id" style="color: var(--gold); font-family: 'JetBrains Mono', monospace;"></span></div>
+        <div><strong>Montant réglé :</strong> <span id="tx-amount"></span></div>
+        <div><strong>Destinataire :</strong> <span id="tx-email"></span></div>
       </div>
-      <button class="btn btn-gold" style="width: 100%;" onclick="closeModal('success-modal')">Parfait, fermer</button>
+      <button class="btn btn-gold" style="width: 100%;" onclick="closeModal('success-modal')">Terminer</button>
     </div>
   </div>
 
@@ -1074,69 +1263,81 @@
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('error-modal')">×</button>
       <div class="status-icon status-error">✕</div>
-      <h2 style="color: #e63946; font-size: 1.65rem; font-weight: 900; margin-bottom: 8px;">PAIEMENT REFUSÉ</h2>
-      <p id="error-reason" style="color: #cbd5e1; font-size: 0.95rem; margin-bottom: 18px;">
-        La transaction n'a pas pu aboutir (refus bancaire, validation 3D Secure annulée ou solde insuffisant). Votre panier a été conservé.
+      <h2 style="color: var(--red-xmas); font-size: 1.6rem; font-weight: 900; margin-bottom: 8px;">PAIEMENT REFUSÉ</h2>
+      <p id="error-reason" style="color: #cbd5e1; font-size: 0.92rem; margin-bottom: 18px;">
+        La banque a refusé l'opération ou la vérification 3D Secure n'a pas été finalisée. Votre panier est conservé.
       </p>
-      <button class="btn btn-red" style="width: 100%;" onclick="closeModal('error-modal')">Réessayer le paiement</button>
+      <button class="btn btn-red" style="width: 100%;" onclick="closeModal('error-modal')">Réessayer</button>
     </div>
   </div>
 
-  <!-- Modale CGV -->
+  <!-- Modale CGV & Politique de Remboursement -->
   <div id="cgv-modal" class="modal-overlay">
     <div class="modal-box" style="max-width: 540px; text-align: left;">
       <button class="modal-close" onclick="closeModal('cgv-modal')">×</button>
-      <h3 style="color: var(--gold); margin-bottom: 12px;">📜 Conditions Générales de Vente — Hilaya</h3>
-      <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.6;">
-        Les produits proposés sur Hilaya sont des contenus et configurations numériques livrés par voie électronique. Conformément à la réglementation sur les biens numériques personnalisés et accessibles immédiatement après paiement, aucun remboursement n'est effectué une fois les accès ou configurations transmis, sauf défaut technique avéré non résolu par notre support (kykylebondi494@gmail.com).
+      <h3 style="color: var(--gold); margin-bottom: 12px;">📜 CGV & Politique de Remboursement</h3>
+      <p style="color: #cbd5e1; font-size: 0.88rem; line-height: 1.65;">
+        Les solutions proposées sur Hilaya (configurations Discord, guides sécurité et clés VPN WireGuard) sont des contenus numériques livrés électroniquement après confirmation bancaire. Conformément aux règles applicables aux biens numériques personnalisés fournis immédiatement après achat, aucun remboursement n'est accordé une fois les fichiers ou clés transmis, sauf dysfonctionnement technique avéré non résolu par notre support (kykylebondi494@gmail.com).
       </p>
     </div>
   </div>
 
-  <!-- Bouton & Fenêtre Chat IA Support 24h/24 -->
-  <button class="chat-launcher" onclick="toggleChat()">
-    <span class="online-dot"></span>
-    <span>💬 Support IA 24h/24</span>
+  <!-- Bouton Mascotte IA Noire -->
+  <button class="mascot-launcher" onclick="toggleChat()">
+    <div class="black-mascot">
+      <div class="mascot-eyes">
+        <div class="eye"><div class="pupil"></div></div>
+        <div class="eye"><div class="pupil"></div></div>
+      </div>
+    </div>
+    <span>Assistant IA</span>
   </button>
 
+  <!-- Fenêtre de Chat IA (Sans questions suggérées en bas, yeux qui suivent le texte) -->
   <div id="chat-window" class="chat-window">
     <div class="chat-header">
-      <div class="chat-header-info">
-        <div class="chat-avatar">🎄</div>
+      <div class="chat-header-left">
+        <div class="header-mascot" id="header-mascot">
+          <div class="mascot-eyes" id="header-eyes">
+            <div class="eye"><div class="pupil" id="pupil-left"></div></div>
+            <div class="eye"><div class="pupil" id="pupil-right"></div></div>
+          </div>
+        </div>
         <div>
-          <div style="font-weight: 800; font-size: 0.95rem;">Assistant Hilaya IA</div>
-          <div style="font-size: 0.75rem; color: #10b981;">● En ligne 24h/24 • Réponse instantanée</div>
+          <div style="font-weight: 800; font-size: 0.96rem;">Hilaya AI</div>
+          <div style="font-size: 0.75rem; color: var(--cyber);">● En ligne • Toujours à l'écoute</div>
         </div>
       </div>
-      <button onclick="toggleChat()" style="background:none; border:none; color:#fff; font-size:1.3rem; cursor:pointer;">×</button>
+      <button onclick="toggleChat()" style="background:none; border:none; color:#94a3b8; font-size:1.4rem; cursor:pointer;">×</button>
     </div>
 
     <div id="chat-messages" class="chat-messages">
       <div class="bubble ai">
-        Bonjour et joyeuses fêtes sur <strong>Hilaya</strong> ! 🎄✨<br>Je suis ton assistant IA disponible 24h/24. Pose-moi une question sur nos <strong>packs</strong>, le <strong>VPN WireGuard</strong>, le paiement par <strong>carte bancaire</strong> ou le code promo <strong>NÖEL2026</strong> !
+        Salut ! Je suis l'assistant d'<strong>Hilaya</strong>. Pose-moi n'importe quelle question sur le site, nos packs, les remboursements, le VPN ou même autre chose, je suis là pour discuter avec toi.
       </div>
     </div>
 
-    <div class="quick-chips">
-      <button class="chip" onclick="sendQuickMsg('Quels sont vos packs ?')">🎁 Voir les packs</button>
-      <button class="chip" onclick="sendQuickMsg('Comment avoir -10 % ?')">🏷️ Code NÖEL2026</button>
-      <button class="chip" onclick="sendQuickMsg('Comment marche le paiement carte ?')">💳 Paiement carte</button>
-      <button class="chip" onclick="sendQuickMsg('Comment installer le VPN ?')">🛡️ Guide VPN</button>
-    </div>
-
-    <div class="chat-input-bar">
-      <input type="text" id="chat-input" placeholder="Écrivez votre message..." onkeypress="if(event.key==='Enter') sendChatMessage()" />
-      <button class="chat-send" onclick="sendChatMessage()">➤</button>
+    <div class="chat-input-area">
+      <input
+        type="text"
+        id="chat-input"
+        placeholder="Écris ton message ici..."
+        oninput="trackEyesWithText(this)"
+        onfocus="lookDownAtInput()"
+        onblur="resetEyes()"
+        onkeypress="if(event.key==='Enter') sendChatMessage()"
+      />
+      <button class="chat-send-btn" onclick="sendChatMessage()">➤</button>
     </div>
   </div>
 
   <!-- Scripts Firebase + Gemini GenAI + Boutique -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { GoogleGenAI } from "https://esm.run/@google/genai";
 
-    // 1. Configuration Firebase (hilaya-sotre)
+    // Firebase Config
     const firebaseConfig = {
       apiKey: "AIzaSyCHzpaI9cEd2rhviI45zLSVBLEk4wk_qKY",
       authDomain: "hilaya-sotre.firebaseapp.com",
@@ -1151,39 +1352,38 @@
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
 
-    // 2. Initialisation Gemini AI (@google/genai)
+    // Gemini GenAI
     const GEMINI_API_KEY = "AQ.Ab8RN6KytndU-l_YBTEcGCNomjXP5VjeJSXZGUBLLJc0Wds1hw";
     let aiClient = null;
     try {
       aiClient = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
-    } catch (e) {
-      console.warn("Initialisation SDK Gemini fallback activée:", e);
-    }
+    } catch (e) {}
 
-    // Catalogue des 8 packs Hilaya
+    // Catalogue des 8 packs
     const PACKS = [
-      { id: 1, icon: "🛡️", title: "Pack Anti-Raid Essentiel", price: 9.99, tag: "Populaire", features: ["Configuration permissions complète", "Protection anti-spam & anti-raid", "Guide vidéo étape par étape"] },
-      { id: 2, icon: "⚡", title: "Pack Sécurité Pro 2026", price: 14.99, tag: "Noël 2026", gold: true, features: ["Audit complet du serveur Discord", "Rôles & salons verrouillés", "Système de vérification membres"] },
-      { id: 3, icon: "🌐", title: "Pack VPN WireGuard 1 Mois", price: 7.99, tag: "Nouveau", features: ["Serveurs haute vitesse Europe", "Zéro log & ping ultra-bas", "Configuration mobile & PC en 1 clic"] },
-      { id: 4, icon: "👑", title: "Pack VIP Intégral", price: 24.99, tag: "Best-Seller", gold: true, features: ["Tous les guides sécurité inclus", "Accès VIP prioritaire 24/7", "Mises à jour gratuites toute l'année"] },
-      { id: 5, icon: "🤖", title: "Pack Bots & Modération", price: 11.99, tag: "", features: ["Paramétrage bots de modération", "Logs automatiques avancés", "Commandes personnalisées"] },
-      { id: 6, icon: "🎨", title: "Pack Design & Structure", price: 12.99, tag: "", features: ["Architecture complète des salons", "Esthétique moderne & épurée", "Modèles de règlements inclus"] },
-      { id: 7, icon: "🚀", title: "Pack Croissance Communauté", price: 16.99, tag: "", features: ["Système d'accueil & niveaux", "Optimisation référencement serveur", "Checklist lancement réussi"] },
-      { id: 8, icon: "🎄", title: "Méga Coffret Noël 2026", price: 34.99, tag: "Édition Limitée", gold: true, features: ["Sécurité Pro + VIP + VPN 3 Mois", "Assistance installation personnalisée", "Cumulable avec -10 % NÖEL2026"] }
+      { id: 1, icon: "🛡️", title: "Pack Anti-Raid Essentiel", price: 9.99, tag: "Sécurité", features: ["Configuration complète des permissions", "Bouclier anti-spam & anti-raid", "Guide d'installation pas à pas"] },
+      { id: 2, icon: "⚡", title: "Pack Sécurité Pro 2026", price: 14.99, tag: "Recommandé", gold: true, features: ["Audit complet de votre serveur", "Verrouillage avancé des salons", "Système de vérification anti-bot"] },
+      { id: 3, icon: "🌐", title: "Pack VPN WireGuard 1 Mois", price: 7.99, tag: "Zero-Log", features: ["Tunnel chiffré WireGuard haute vitesse", "Clé .conf & QR Code dédiés", "Compatible mobile & ordinateur"] },
+      { id: 4, icon: "👑", title: "Pack VIP Intégral", price: 24.99, tag: "Best-Seller", gold: true, features: ["Tous les packs sécurité inclus", "Support prioritaire 24/7", "Mises à jour gratuites illimitées"] },
+      { id: 5, icon: "🤖", title: "Pack Bots & Modération", price: 11.99, tag: "", features: ["Configuration des bots de défense", "Logs de sécurité détaillés", "Commandes d'administration"] },
+      { id: 6, icon: "🎨", title: "Pack Structure & Design", price: 12.99, tag: "", features: ["Architecture propre des catégories", "Modèles de règlements inclus", "Esthétique moderne soignée"] },
+      { id: 7, icon: "🚀", title: "Pack Croissance & Accueil", price: 16.99, tag: "", features: ["Parcours d'accueil automatisé", "Système de niveaux & rôles", "Checklist de lancement"] },
+      { id: 8, icon: "🎄", title: "Méga Coffret Noël 2026", price: 34.99, tag: "Édition Limitée", gold: true, features: ["Sécurité Pro + VIP + VPN 3 Mois", "Accompagnement personnalisé", "Cumulable avec -10 % NÖEL2026"] }
     ];
 
     let cart = [];
     let promoApplied = false;
     let pendingUserEmail = "";
     let generatedCode = "";
+    let chatHistory = [];
 
-    // Affichage des packs
+    // Rendu des 8 packs
     const packsContainer = document.getElementById("packs-container");
     PACKS.forEach(p => {
       const card = document.createElement("div");
       card.className = `pack-card ${p.gold ? "featured" : ""}`;
       card.innerHTML = `
-        ${p.tag ? `<span class="pack-tag ${p.gold ? "gold-tag" : ""}">${p.tag}</span>` : ""}
+        ${p.tag ? `<span class="pack-badge ${p.gold ? "gold" : ""}">${p.tag}</span>` : ""}
         <div>
           <div class="pack-icon">${p.icon}</div>
           <div class="pack-title">${p.title}</div>
@@ -1197,13 +1397,13 @@
       packsContainer.appendChild(card);
     });
 
-    // Gestion du panier
+    // Panier & Promo
     window.addToCart = (id) => {
       const item = PACKS.find(p => p.id === id);
       if (item) {
         cart.push(item);
         updateCartUI();
-        showToast(`🎁 "${item.title}" ajouté au panier !`);
+        showToast(`✓ "${item.title}" ajouté au panier`);
       }
     };
 
@@ -1222,10 +1422,10 @@
       const val = document.getElementById("promo-input").value.trim().toUpperCase();
       if (val === "NÖEL2026" || val === "NOEL2026") {
         promoApplied = true;
-        showToast("🎄 Code NÖEL2026 appliqué (-10 %) !");
+        showToast("🎄 Code NÖEL2026 activé (-10 %)");
       } else {
         promoApplied = false;
-        showToast("❌ Code promo invalide");
+        showToast("⚠️ Code promotionnel invalide");
       }
       updateCartUI();
     };
@@ -1241,13 +1441,11 @@
       document.getElementById("cart-count").textContent = cart.length;
       const list = document.getElementById("cart-list");
       if (cart.length === 0) {
-        list.innerHTML = `<p style="color: var(--text-muted); text-align: center;">Votre panier est vide. Sélectionnez un pack ci-dessus.</p>`;
+        list.innerHTML = `<p style="color: var(--text-muted); text-align: center; font-size: 0.92rem;">Votre panier est actuellement vide.</p>`;
       } else {
         list.innerHTML = cart.map((item, idx) => `
           <div class="cart-row">
-            <div>
-              <strong>${item.icon} ${item.title}</strong>
-            </div>
+            <div><strong>${item.icon} ${item.title}</strong></div>
             <div style="display:flex; align-items:center; gap:12px;">
               <span style="color:var(--gold); font-weight:700;">${item.price.toFixed(2).replace(".", ",")} €</span>
               <button class="remove-btn" onclick="window.removeFromCart(${idx})">✕</button>
@@ -1269,44 +1467,32 @@
       window.refreshPayPalButtons();
     }
 
-    // Intégration officielle PayPal & Carte Bancaire 3D Secure
+    // PayPal Live + Carte Bancaire 3D Secure
     window.refreshPayPalButtons = () => {
       const container = document.getElementById("paypal-button-container");
       container.innerHTML = "";
-      const { total } = getCartTotals();
       const email = document.getElementById("customer-email").value.trim();
 
       if (cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.9rem;">Ajoutez au moins un pack pour afficher le paiement par Carte Bancaire et PayPal.</p>`;
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:0.88rem;">Sélectionnez un pack ci-dessus pour activer le paiement.</p>`;
         return;
       }
 
       if (!email || !email.includes("@")) {
-        container.innerHTML = `<p style="text-align:center; color:var(--gold); font-size:0.9rem;">👆 Saisissez votre adresse e-mail ci-dessus pour débloquer le paiement Carte & PayPal.</p>`;
+        container.innerHTML = `<p style="text-align:center; color:var(--gold); font-size:0.88rem;">Renseignez votre e-mail ci-dessus pour débloquer le paiement Carte & PayPal.</p>`;
         return;
       }
 
-      if (typeof paypal === "undefined") {
-        container.innerHTML = `<p style="text-align:center; color:#ff6b6b;">Module de paiement en cours de chargement...</p>`;
-        return;
-      }
+      if (typeof paypal === "undefined") return;
 
       paypal.Buttons({
-        style: {
-          layout: "vertical",
-          color: "gold",
-          shape: "rect",
-          label: "pay"
-        },
+        style: { layout: "vertical", color: "gold", shape: "rect", label: "pay" },
         createOrder: (data, actions) => {
           const { total } = getCartTotals();
           return actions.order.create({
             purchase_units: [{
-              description: "Commande Hilaya Store (" + cart.map(c => c.title).join(", ") + ")",
-              amount: {
-                currency_code: "EUR",
-                value: total.toFixed(2)
-              }
+              description: "Hilaya Store (" + cart.map(c => c.title).join(", ") + ")",
+              amount: { currency_code: "EUR", value: total.toFixed(2) }
             }]
           });
         },
@@ -1317,17 +1503,15 @@
             const customerEmail = document.getElementById("customer-email").value.trim();
             const txId = details.id || data.orderID;
 
-            // Notification de commande vers kykylebondi494@gmail.com via FormSubmit AJAX
             fetch("https://formsubmit.co/ajax/kykylebondi494@gmail.com", {
               method: "POST",
               headers: { "Content-Type": "application/json", "Accept": "application/json" },
               body: JSON.stringify({
-                _subject: "Nouvelle commande Hilaya PAYÉE (" + total.toFixed(2) + " €)",
+                _subject: "Commande Hilaya PAYÉE (" + total.toFixed(2) + " €)",
                 Client: customerEmail,
-                Transaction_PayPal: txId,
+                Transaction: txId,
                 Montant: total.toFixed(2) + " EUR",
-                Articles: cart.map(c => c.title).join(" + "),
-                Code_Promo: promoApplied ? "NÖEL2026 (-10%)" : "Aucun"
+                Articles: cart.map(c => c.title).join(" + ")
               })
             }).catch(() => {});
 
@@ -1339,50 +1523,43 @@
             updateCartUI();
             window.openModal("success-modal");
           } catch (err) {
-            document.getElementById("error-reason").textContent = "La capture bancaire a été refusée par l'établissement émetteur.";
+            document.getElementById("error-reason").textContent = "La capture bancaire a été refusée par la banque.";
             window.openModal("error-modal");
           }
         },
         onCancel: () => {
-          document.getElementById("error-reason").textContent = "Le paiement ou la vérification 3D Secure a été annulé avant validation.";
+          document.getElementById("error-reason").textContent = "Paiement ou vérification 3D Secure annulé avant confirmation.";
           window.openModal("error-modal");
         },
-        onError: (err) => {
-          console.error("Erreur paiement:", err);
-          document.getElementById("error-reason").textContent = "Paiement refusé par la banque ou carte non autorisée pour ce paiement en ligne.";
+        onError: () => {
+          document.getElementById("error-reason").textContent = "Paiement refusé par l'établissement bancaire.";
           window.openModal("error-modal");
         }
       }).render("#paypal-button-container");
     };
 
-    // Connexion Google Firebase intelligente (vérifie si compte déjà finalisé ou demande mot de passe + code)
+    // Auth Google Firebase + Code
     function handleSignedInUser(user) {
       if (!user) return;
       const email = user.email;
       const savedAccounts = JSON.parse(localStorage.getItem("hilaya_accounts") || "{}");
-
       document.getElementById("customer-email").value = email;
       window.refreshPayPalButtons();
 
-      if (savedAccounts[email] && savedAccounts[email].verified) {
-        // Compte déjà existant -> connexion directe
+      if (savedAccounts[email]?.verified) {
         document.getElementById("auth-btn").textContent = "✓ " + email.split("@")[0];
         window.closeModal("auth-modal");
-        showToast("👋 Bon retour sur Hilaya, " + email.split("@")[0] + " !");
+        showToast("👋 Connecté : " + email);
       } else {
-        // Premier passage -> demander mot de passe puis code
         pendingUserEmail = email;
         document.getElementById("auth-step-1").style.display = "none";
         document.getElementById("auth-step-2").style.display = "block";
-        document.getElementById("step2-info").textContent = "Compte Google détecté (" + email + "). Créez votre mot de passe Hilaya pour finaliser votre inscription :";
+        document.getElementById("step2-info").textContent = "Compte Google détecté (" + email + "). Choisissez votre mot de passe Hilaya :";
         window.openModal("auth-modal");
       }
     }
 
-    getRedirectResult(auth).then((res) => {
-      if (res && res.user) handleSignedInUser(res.user);
-    }).catch(() => {});
-
+    getRedirectResult(auth).then((res) => { if (res?.user) handleSignedInUser(res.user); }).catch(() => {});
     onAuthStateChanged(auth, (user) => {
       if (user) {
         const savedAccounts = JSON.parse(localStorage.getItem("hilaya_accounts") || "{}");
@@ -1408,73 +1585,83 @@
 
     window.startEmailFlow = () => {
       const email = document.getElementById("reg-email").value.trim();
-      if (!email || !email.includes("@")) {
-        showToast("❌ Entrez une adresse e-mail valide");
-        return;
-      }
+      if (!email || !email.includes("@")) return showToast("❌ E-mail invalide");
       pendingUserEmail = email;
       const savedAccounts = JSON.parse(localStorage.getItem("hilaya_accounts") || "{}");
       if (savedAccounts[email]?.verified) {
         document.getElementById("auth-btn").textContent = "✓ " + email.split("@")[0];
         document.getElementById("customer-email").value = email;
         window.closeModal("auth-modal");
-        showToast("✓ Connecté en tant que " + email);
+        showToast("✓ Connecté");
       } else {
         document.getElementById("auth-step-1").style.display = "none";
         document.getElementById("auth-step-2").style.display = "block";
-        document.getElementById("step2-info").textContent = "Inscription pour " + email + " :";
+        document.getElementById("step2-info").textContent = "Création de compte pour " + email + " :";
       }
     };
 
     window.sendVerificationCode = () => {
       const pwd = document.getElementById("reg-password").value;
-      if (pwd.length < 6) {
-        showToast("❌ Le mot de passe doit contenir au moins 6 caractères");
-        return;
-      }
+      if (pwd.length < 6) return showToast("❌ 6 caractères minimum");
       generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
-
-      // Envoi du code généré vers kykylebondi494@gmail.com pour suivi administrateur
       fetch("https://formsubmit.co/ajax/kykylebondi494@gmail.com", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          _subject: "Code d'inscription Hilaya pour " + pendingUserEmail,
-          Utilisateur: pendingUserEmail,
-          Code_A_Donner: generatedCode
-        })
+        body: JSON.stringify({ _subject: "Code Hilaya pour " + pendingUserEmail, Utilisateur: pendingUserEmail, Code: generatedCode })
       }).catch(() => {});
-
       document.getElementById("auth-step-2").style.display = "none";
       document.getElementById("auth-step-3").style.display = "block";
-      showToast("📩 Code généré : " + generatedCode + " (envoyé aussi sur votre boîte admin)");
+      showToast("📩 Code généré : " + generatedCode);
     };
 
     window.verifyRegistrationCode = () => {
-      const inputCode = document.getElementById("reg-code").value.trim();
-      if (inputCode === generatedCode && generatedCode !== "") {
+      const code = document.getElementById("reg-code").value.trim();
+      if (code === generatedCode && generatedCode !== "") {
         const savedAccounts = JSON.parse(localStorage.getItem("hilaya_accounts") || "{}");
-        savedAccounts[pendingUserEmail] = { verified: true, createdAt: Date.now() };
+        savedAccounts[pendingUserEmail] = { verified: true };
         localStorage.setItem("hilaya_accounts", JSON.stringify(savedAccounts));
-
         document.getElementById("auth-btn").textContent = "✓ " + pendingUserEmail.split("@")[0];
         document.getElementById("customer-email").value = pendingUserEmail;
         window.refreshPayPalButtons();
         window.closeModal("auth-modal");
-        showToast("🎉 Compte Hilaya activé et connecté !");
+        showToast("🎉 Compte activé !");
       } else {
-        showToast("❌ Code incorrect, vérifiez les 6 chiffres.");
+        showToast("❌ Code incorrect");
       }
     };
 
-    // Chat IA Support 24h/24 avec Bulles Animées
-    window.toggleChat = () => {
-      document.getElementById("chat-window").classList.toggle("open");
+    // ============================================================
+    // MASCOTTE IA NOIRE : YEUX QUI SUIVENT LE TEXTE & DISCUSSION
+    // ============================================================
+    window.trackEyesWithText = (inputEl) => {
+      const len = inputEl.value.length;
+      // Déplace les pupilles de gauche (-2.5px) à droite (+2.5px) et vers le bas (+2.5px) pour regarder la zone de saisie
+      const xOffset = Math.min(2.5, Math.max(-2.5, (len / 28) * 5 - 2.5));
+      const yOffset = 2.5;
+      const pLeft = document.getElementById("pupil-left");
+      const pRight = document.getElementById("pupil-right");
+      if (pLeft && pRight) {
+        pLeft.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+        pRight.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+      }
     };
 
-    window.sendQuickMsg = (text) => {
-      document.getElementById("chat-input").value = text;
-      window.sendChatMessage();
+    window.lookDownAtInput = () => {
+      const inputEl = document.getElementById("chat-input");
+      window.trackEyesWithText(inputEl);
+    };
+
+    window.resetEyes = () => {
+      const pLeft = document.getElementById("pupil-left");
+      const pRight = document.getElementById("pupil-right");
+      if (pLeft && pRight) {
+        pLeft.style.transform = "translate(0px, 0px)";
+        pRight.style.transform = "translate(0px, 0px)";
+      }
+    };
+
+    window.toggleChat = () => {
+      document.getElementById("chat-window").classList.toggle("open");
     };
 
     function appendChatBubble(text, sender) {
@@ -1486,7 +1673,9 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function showTypingBubbles() {
+    function showTypingIndicator() {
+      const mascot = document.getElementById("header-mascot");
+      if (mascot) mascot.classList.add("thinking");
       const box = document.getElementById("chat-messages");
       const typing = document.createElement("div");
       typing.id = "ai-typing-indicator";
@@ -1496,26 +1685,34 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function removeTypingBubbles() {
+    function hideTypingIndicator() {
+      const mascot = document.getElementById("header-mascot");
+      if (mascot) mascot.classList.remove("thinking");
       const el = document.getElementById("ai-typing-indicator");
       if (el) el.remove();
     }
 
-    function getLocalSmartReply(msg) {
+    function smartSiteAndGeneralFallback(msg) {
       const q = msg.toLowerCase();
-      if (q.includes("promo") || q.includes("noel") || q.includes("nöel") || q.includes("réduction") || q.includes("10")) {
-        return "🎄 Utilise le code <strong>NÖEL2026</strong> dans ton panier pour obtenir <strong>-10 % immédiats</strong> sur tous nos packs !";
+      if (q.includes("rembourse") || q.includes("rembourser") || q.includes("annuler")) {
+        return "Sur <strong>Hilaya</strong>, comme nos packs et clés VPN WireGuard sont des contenus numériques livrés immédiatement après paiement, les remboursements ne sont pas acceptés une fois les accès envoyés — sauf bien sûr s'il y a un souci technique que notre support (<strong>kykylebondi494@gmail.com</strong>) n'arrive pas à résoudre.";
+      }
+      if (q.includes("promo") || q.includes("noel") || q.includes("nöel") || q.includes("réduction") || q.includes("code")) {
+        return "Tu peux utiliser le code <strong>NÖEL2026</strong> dans ton panier pour profiter de <strong>-10 % immédiats</strong> sur n'importe quel pack de la boutique !";
       }
       if (q.includes("carte") || q.includes("payer") || q.includes("paiement") || q.includes("revolut") || q.includes("paypal")) {
-        return "💳 Tu peux payer directement par <strong>Carte Bancaire</strong> (Revolut, Visa, Mastercard avec sécurité <strong>3D Secure</strong>) ou via <strong>PayPal</strong> juste en bas de la page après avoir ajouté un pack.";
+        return "Tu peux régler par <strong>Carte Bancaire</strong> (Revolut, Visa, Mastercard avec validation 3D Secure) ou via <strong>PayPal</strong> directement en bas de la page après avoir ajouté un pack à ton panier.";
       }
       if (q.includes("vpn") || q.includes("wireguard")) {
-        return "🛡️ Notre <strong>Pack VPN WireGuard (7,99 €)</strong> fonctionne sur mobile et PC : tu télécharges l'app WireGuard, tu importes ta clé reçue après achat et tu es protégé en 1 clic !";
+        return "Notre <strong>Pack VPN WireGuard (7,99 €)</strong> te donne une clé privée <code>.conf</code> et un QR code à scanner dans l'application WireGuard sur mobile ou PC pour chiffrer ta connexion en 1 clic.";
       }
-      if (q.includes("pack") || q.includes("prix") || q.includes("tarif")) {
-        return "🎁 Nous avons 8 packs dès <strong>7,99 €</strong> (VPN WireGuard), <strong>9,99 €</strong> (Anti-Raid), <strong>14,99 €</strong> (Sécurité Pro 2026) jusqu'au <strong>Méga Coffret Noël 2026 à 34,99 €</strong>.";
+      if (q.includes("pack") || q.includes("prix") || q.includes("discord")) {
+        return "Nous proposons 8 packs adaptés à chaque besoin : Anti-Raid Essentiel (9,99 €), Sécurité Pro 2026 (14,99 €), VPN WireGuard (7,99 €), VIP Intégral (24,99 €) ou le Méga Coffret Noël 2026 (34,99 €).";
       }
-      return "✨ Je suis l'assistant IA d'<strong>Hilaya</strong> ! Tu peux me demander des infos sur nos 8 packs, le code promo <strong>NÖEL2026 (-10 %)</strong>, le VPN WireGuard ou contacter notre équipe sur <strong>kykylebondi494@gmail.com</strong>.";
+      if (q.includes("bonjour") || q.includes("salut") || q.includes("coucou") || q.includes("ça va")) {
+        return "Salut ! Je vais super bien et je veille sur la boutique Hilaya. De quoi as-tu envie de parler ou quelle question as-tu sur nos services ?";
+      }
+      return "Je t'écoute ! Que ta question porte sur le fonctionnement d'<strong>Hilaya</strong> (packs Discord, VPN WireGuard, remboursements, paiement) ou sur un autre sujet, dis-m'en un peu plus et je te réponds avec plaisir.";
     }
 
     window.sendChatMessage = async () => {
@@ -1524,29 +1721,47 @@
       if (!text) return;
 
       input.value = "";
+      window.resetEyes();
       appendChatBubble(text, "user");
-      showTypingBubbles();
+      chatHistory.push({ role: "user", text });
+      showTypingIndicator();
+
+      const systemContext = `Tu es Hilaya AI, la mascotte intelligente et bienveillante du site Hilaya (boutique de cybersécurité Discord, configurations anti-raid, espace VIP et VPN WireGuard, Édition Noël 2026).
+Règles de comportement :
+1. Parle naturellement comme un humain sympathique, clair et direct (2 à 4 phrases maximum, sans listes robotiques inutiles).
+2. Si l'utilisateur pose une question liée au site Hilaya, appuie-toi sur ces faits exacts :
+   - Remboursements : les produits numériques (packs Discord, guides, clés VPN WireGuard) étant livrés immédiatement après paiement, aucun remboursement n'est effectué une fois les accès transmis, sauf défaut technique avéré non résolu par le support.
+   - Packs : Pack Anti-Raid Essentiel (9,99 €), Pack Sécurité Pro 2026 (14,99 €), Pack VPN WireGuard 1 Mois (7,99 €), Pack VIP Intégral (24,99 €), Pack Bots & Modération (11,99 €), Pack Structure & Design (12,99 €), Pack Croissance & Accueil (16,99 €), Méga Coffret Noël 2026 (34,99 €).
+   - Code promo : NÖEL2026 offre -10 % sur toute la boutique.
+   - Paiement : Carte Bancaire réelle avec sécurité 3D Secure (Revolut, Visa, Mastercard) et PayPal.
+   - Contact support : kykylebondi494@gmail.com.
+3. Si l'utilisateur pose une question qui n'a PAS de rapport avec le site (discussion générale, culture, informatique, conseil), réponds-lui naturellement et intelligemment comme une vraie IA conversationnelle, sans forcer la vente.`;
 
       try {
         if (aiClient) {
+          const conversationPrompt = chatHistory.slice(-6).map(m => `${m.role === "user" ? "Visiteur" : "Hilaya AI"}: ${m.text}`).join("\n");
           const response = await aiClient.models.generateContent({
             model: "gemini-flash-latest",
-            contents: `Tu es l'assistant support client officiel 24h/24 de la boutique en ligne "Hilaya" (Édition Noël 2026). Réponds en français de façon chaleureuse, concise et claire (2 à 3 phrases max). Infos clés : 8 packs numériques (Anti-Raid 9,99€, Sécurité Pro 14,99€, VPN WireGuard 7,99€, VIP 24,99€, Méga Coffret Noël 34,99€), code promo NÖEL2026 (-10%), paiement réel par Carte Bancaire avec 3D Secure (Revolut, Visa, Mastercard) et PayPal, support e-mail : kykylebondi494@gmail.com. Question du client : ${text}`
+            contents: `${systemContext}\n\nHistorique récent :\n${conversationPrompt}\nHilaya AI:`
           });
-          removeTypingBubbles();
-          appendChatBubble(response.text.replace(/\n/g, "<br>"), "ai");
+          const reply = response.text.trim();
+          chatHistory.push({ role: "ai", text: reply });
+          hideTypingIndicator();
+          appendChatBubble(reply.replace(/\n/g, "<br>"), "ai");
         } else {
-          throw new Error("Fallback local");
+          throw new Error("Fallback");
         }
       } catch (err) {
         setTimeout(() => {
-          removeTypingBubbles();
-          appendChatBubble(getLocalSmartReply(text), "ai");
-        }, 700);
+          const reply = smartSiteAndGeneralFallback(text);
+          chatHistory.push({ role: "ai", text: reply });
+          hideTypingIndicator();
+          appendChatBubble(reply, "ai");
+        }, 650);
       }
     };
 
-    // Modales & Toast
+    // Modales, Toast & Scroll Reveal
     window.openModal = (id) => document.getElementById(id).classList.add("active");
     window.closeModal = (id) => document.getElementById(id).classList.remove("active");
 
@@ -1554,10 +1769,17 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3500);
+      setTimeout(() => { t.style.display = "none"; }, 3200);
     }
 
-    // Neige animée en arrière-plan
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Neige douce
     const canvas = document.getElementById("snow-canvas");
     const ctx = canvas.getContext("2d");
     let width = canvas.width = window.innerWidth;
@@ -1567,22 +1789,22 @@
       height = canvas.height = window.innerHeight;
     });
 
-    const flakes = Array.from({ length: 65 }, () => ({
+    const flakes = Array.from({ length: 55 }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2.8 + 1,
-      d: Math.random() * 1 + 0.4
+      r: Math.random() * 2.2 + 0.8,
+      d: Math.random() * 0.8 + 0.35
     }));
 
     function drawSnow() {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
       ctx.beginPath();
       flakes.forEach(f => {
         ctx.moveTo(f.x, f.y);
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         f.y += f.d;
-        f.x += Math.sin(f.y * 0.01) * 0.4;
+        f.x += Math.sin(f.y * 0.01) * 0.35;
         if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
       });
       ctx.fill();
