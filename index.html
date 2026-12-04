@@ -14,7 +14,7 @@
   <style>
     :root {
       --bg-base: #050811;
-      --bg-card: rgba(13, 20, 38, 0.86);
+      --bg-card: rgba(13, 20, 38, 0.88);
       --bg-elevated: #0e162b;
       --primary: #6366f1;
       --primary-2: #22d3ee;
@@ -43,35 +43,35 @@
       background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
       color: var(--text);
       min-height: 100vh;
+      padding-bottom: 84px;
       overflow-x: hidden;
     }
 
-    /* Header Style Store */
+    /* Header Style Store (Cloche + Cercle Profil en haut à droite) */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(5, 8, 17, 0.86);
+      background: rgba(5, 8, 17, 0.88);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
       padding: 12px 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .logo-wrap {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
     }
 
     .logo-title {
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       font-weight: 900;
       letter-spacing: -0.5px;
       background: linear-gradient(135deg, #ffffff 25%, #67e8f9 65%, #a5b4fc 100%);
@@ -79,24 +79,24 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .page-tabs {
+    .desktop-tabs {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: rgba(255, 255, 255, 0.04);
-      padding: 5px;
+      padding: 4px;
       border-radius: 14px;
       border: 1px solid var(--border);
     }
 
     .tab-btn {
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 10px;
       border: none;
       background: transparent;
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -104,16 +104,163 @@
     .tab-btn.active {
       background: linear-gradient(135deg, var(--primary), #4f46e5);
       color: #fff;
-      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
     }
 
-    .header-right {
+    .top-right-controls {
       display: flex;
       align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
+    /* Cloche de notifications avec badge en haut à droite */
+    .bell-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .bell-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: scale(1.04);
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.65);
+    }
+
+    /* Cercle de profil (initiale ou logo) en haut à droite */
+    .profile-orb {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0d9488, #10b981);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+
+    .profile-orb:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+    }
+
+    .profile-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-top-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Barre de navigation basse style Store */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 32;
+      background: rgba(7, 11, 22, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 6px;
+    }
+
+    .bnav-item {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 10px;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+
+    .bnav-item span.bnav-icon {
+      font-size: 1.2rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .bnav-item.active {
+      color: #fff;
+    }
+
+    .bnav-item.active span.bnav-icon {
+      background: rgba(99, 102, 241, 0.24);
+      color: #a5b4fc;
+    }
+
+    @media (min-width: 820px) {
+      .bottom-nav {
+        max-width: 560px;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 14px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      }
+    }
+
+    @media (max-width: 819px) {
+      .desktop-tabs { display: none; }
+    }
+
+    /* Boutons génériques */
     .btn {
       padding: 9px 15px;
       border-radius: 12px;
@@ -133,99 +280,49 @@
       color: #fff;
       box-shadow: 0 6px 18px rgba(99, 102, 241, 0.3);
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(99, 102, 241, 0.45); }
+    .btn-primary:hover { transform: translateY(-1px); }
 
-    .btn-emerald {
-      background: linear-gradient(135deg, var(--emerald), #059669);
-      color: #fff;
-    }
+    .btn-emerald { background: linear-gradient(135deg, var(--emerald), #059669); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #eab308); color: #090d16; }
+    .btn-danger { background: linear-gradient(135deg, var(--danger), #b91c1c); color: #fff; }
+    .btn-glass { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #eab308);
-      color: #090d16;
-    }
-
-    .btn-danger {
-      background: linear-gradient(135deg, var(--danger), #b91c1c);
-      color: #fff;
-    }
-
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-glass:hover { background: rgba(255, 255, 255, 0.12); }
-
-    .avatar-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      padding: 5px 12px 5px 6px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .avatar-circle {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      overflow: hidden;
-    }
-
-    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Vues / Pages */
+    /* Vues */
     .page-view {
       display: none;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 36px 5% 80px;
-      animation: pageFade 0.3s ease;
+      padding: 28px 5% 60px;
+      animation: pageFade 0.28s ease;
     }
     .page-view.active { display: block; }
 
     @keyframes pageFade {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero & Store Controls */
     .hero-banner {
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(34, 211, 238, 0.08));
       border: 1px solid rgba(99, 102, 241, 0.3);
       border-radius: 24px;
-      padding: 36px 28px;
-      margin-bottom: 28px;
+      padding: 32px 26px;
+      margin-bottom: 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
     .hero-banner h1 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-size: clamp(1.75rem, 4vw, 2.65rem);
       font-weight: 900;
       letter-spacing: -0.8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .hero-banner p {
-      color: var(--muted);
-      max-width: 620px;
-      line-height: 1.55;
-      font-size: 0.98rem;
-    }
+    .hero-banner p { color: var(--muted); max-width: 600px; line-height: 1.55; font-size: 0.96rem; }
 
     .store-bar {
       display: flex;
@@ -233,13 +330,13 @@
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .search-input {
       flex: 1;
-      min-width: 230px;
-      max-width: 380px;
+      min-width: 220px;
+      max-width: 360px;
       padding: 11px 15px;
       border-radius: 12px;
       background: var(--bg-card);
@@ -264,11 +361,10 @@
     }
     .chip.active, .chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Catalogue Jeux */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 22px;
+      gap: 20px;
     }
 
     .game-card {
@@ -284,7 +380,7 @@
     .game-card:hover { transform: translateY(-5px); border-color: rgba(99, 102, 241, 0.45); }
 
     .game-thumb {
-      height: 150px;
+      height: 148px;
       background: linear-gradient(135deg, #131c36, #090e1c);
       display: flex;
       align-items: center;
@@ -322,7 +418,7 @@
 
     .game-content { padding: 18px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
     .game-dev { font-size: 0.78rem; color: #67e8f9; font-weight: 700; margin-bottom: 4px; }
-    .game-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 6px; }
+    .game-title { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; }
     .game-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.48; margin-bottom: 16px; }
 
     .game-bottom {
@@ -334,24 +430,23 @@
       border-top: 1px solid var(--border);
     }
 
-    .price-tag { font-size: 1.28rem; font-weight: 900; color: #fff; }
+    .price-tag { font-size: 1.25rem; font-weight: 900; color: #fff; }
 
     .empty-store {
       grid-column: 1 / -1;
       background: var(--bg-card);
       border: 1px dashed rgba(255, 255, 255, 0.16);
       border-radius: 22px;
-      padding: 44px 24px;
+      padding: 42px 22px;
       text-align: center;
     }
 
-    /* Formulaires & Cartes */
     .panel-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 26px;
-      margin-bottom: 22px;
+      padding: 24px;
+      margin-bottom: 20px;
     }
 
     .grid-2 {
@@ -394,18 +489,17 @@
       text-align: center;
     }
 
-    /* Modérateur privé */
     #mod-section {
       display: none;
       background: linear-gradient(145deg, rgba(35, 25, 8, 0.95), rgba(13, 20, 38, 0.98));
       border: 1.5px solid rgba(245, 197, 66, 0.5);
       border-radius: 22px;
-      padding: 24px;
-      margin-bottom: 24px;
+      padding: 22px;
+      margin-bottom: 22px;
     }
     #mod-section.open { display: block; }
 
-    /* Panier en tiroir latéral au-dessus de la page */
+    /* Panier en tiroir */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -446,7 +540,6 @@
       margin-bottom: 14px;
     }
 
-    /* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -464,9 +557,9 @@
       background: #0b1122;
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 26px;
+      padding: 24px;
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
       position: relative;
       text-align: center;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
@@ -489,28 +582,28 @@
     /* Mascotte IA Noire Animée */
     .mascot-fab {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 84px;
+      right: 18px;
       z-index: 45;
       background: #070a12;
       border: 1.5px solid rgba(34, 211, 238, 0.55);
       border-radius: 999px;
-      padding: 9px 16px 9px 10px;
+      padding: 8px 15px 8px 9px;
       color: #fff;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
       transition: transform 0.25s ease;
     }
     .mascot-fab:hover { transform: translateY(-3px) scale(1.03); }
 
     .mascot-body {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 25%, #2b3347 0%, #090c14 72%, #000 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.18);
@@ -565,11 +658,11 @@
 
     .chat-box {
       position: fixed;
-      bottom: 82px;
-      right: 20px;
-      width: 360px;
+      bottom: 142px;
+      right: 18px;
+      width: 355px;
       max-width: calc(100vw - 28px);
-      height: 470px;
+      height: 450px;
       background: #090e1c;
       border: 1px solid rgba(34, 211, 238, 0.4);
       border-radius: 22px;
@@ -582,7 +675,7 @@
     .chat-box.open { display: flex; }
 
     .chat-top {
-      padding: 13px 15px;
+      padding: 12px 15px;
       background: #0d1428;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -646,9 +739,17 @@
       gap: 8px;
     }
 
+    footer {
+      text-align: center;
+      padding: 28px 5%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
     .toast {
       position: fixed;
-      top: 74px;
+      top: 72px;
       left: 50%;
       transform: translateX(-50%);
       background: #0d1428;
@@ -660,26 +761,16 @@
       font-size: 0.86rem;
       z-index: 80;
       display: none;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
-    }
-
-    footer {
-      text-align: center;
-      padding: 32px 5%;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
-  <!-- Header -->
+  <!-- Header : Logo à gauche + Cloche avec badge & Cercle Profil en haut à droite -->
   <header>
     <div class="logo-wrap" onclick="switchPage('store')">
-      <!-- Logo SVG moderne HilayaPlayGame -->
-      <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect width="40" height="40" rx="12" fill="url(#hpgGrad)"/>
         <path d="M20 7L30 11.5V19.5C30 25.8 25.7 31.3 20 33C14.3 31.3 10 25.8 10 19.5V11.5L20 7Z" fill="#060913" fill-opacity="0.45" stroke="#ffffff" stroke-width="1.8"/>
         <path d="M17.5 15.5L24.5 19.8L17.5 24.1V15.5Z" fill="#22d3ee"/>
@@ -693,35 +784,39 @@
       <span class="logo-title">HilayaPlayGame</span>
     </div>
 
-    <!-- Navigation par pages -->
-    <div class="page-tabs">
-      <button id="tab-store" class="tab-btn active" onclick="switchPage('store')">🎮 Accueil Jeux</button>
-      <button id="tab-publish" class="tab-btn" onclick="switchPage('publish')">🚀 Publier un jeu</button>
-      <button id="tab-protect" class="tab-btn" onclick="switchPage('protect')">🛡️ Hilaya Protect</button>
-      <button id="tab-account" class="tab-btn" onclick="switchPage('account')">🎁 Cartes & Profil</button>
+    <div class="desktop-tabs">
+      <button id="dtab-store" class="tab-btn active" onclick="switchPage('store')">Jeux</button>
+      <button id="dtab-publish" class="tab-btn" onclick="switchPage('publish')">Publier</button>
+      <button id="dtab-protect" class="tab-btn" onclick="switchPage('protect')">Protect</button>
+      <button id="dtab-account" class="tab-btn" onclick="switchPage('account')">Profil & Cartes</button>
     </div>
 
-    <div class="header-right">
-      <button id="mod-btn" class="btn btn-gold" style="display: none;" onclick="toggleModSection()">
-        🛡️ Modération (<span id="pending-count">0</span>)
+    <div class="top-right-controls">
+      <button id="mod-btn" class="btn btn-gold" style="display: none; padding:7px 11px; font-size:0.78rem;" onclick="toggleModSection()">
+        🛡️ (<span id="pending-count">0</span>)
       </button>
 
-      <div class="avatar-chip" onclick="switchPage('account')">
-        <div class="avatar-circle" id="header-avatar">👤</div>
-        <span id="header-username">Mon Profil</span>
-      </div>
+      <!-- Cloche de notification style capture -->
+      <button class="bell-btn" onclick="openModal('modal-notifs')" title="Notifications">
+        🔔
+        <span class="bell-badge" id="bell-badge">1</span>
+      </button>
 
-      <button class="btn btn-primary" onclick="openCartDrawer()">
-        🛒 Panier (<span id="cart-badge">0</span>)
+      <!-- Cercle Profil (initiale ou logo) style capture -->
+      <button class="profile-orb" id="top-profile-orb" onclick="switchPage('account')" title="Mon Profil">
+        H
+      </button>
+
+      <button class="cart-top-btn" onclick="openCartDrawer()">
+        🛒 <span id="cart-badge">0</span>
       </button>
     </div>
   </header>
 
   <!-- ============================================================
-       PAGE 1 : ACCUEIL JEUX (STORE)
+       PAGE 1 : ACCUEIL JEUX
        ============================================================ -->
   <main id="page-store" class="page-view active">
-    <!-- Zone Modérateur Cachée (visible uniquement après authentification admin) -->
     <div id="mod-section">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <div>
@@ -740,14 +835,14 @@
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="switchPage('publish')">Publier un jeu →</button>
-        <button class="btn btn-glass" onclick="switchPage('protect')">Lancer Hilaya Protect</button>
+        <button class="btn btn-glass" onclick="switchPage('protect')">Hilaya Protect</button>
       </div>
     </div>
 
     <div class="store-bar">
       <input type="text" id="search-input" class="search-input" placeholder="Rechercher un jeu ou un créateur..." oninput="renderStore()" />
       <div class="filter-group">
-        <button class="chip active" onclick="filterPlatform('ALL', this)">Toutes plateformes</button>
+        <button class="chip active" onclick="filterPlatform('ALL', this)">Tous</button>
         <button class="chip" onclick="filterPlatform('PC', this)">PC</button>
         <button class="chip" onclick="filterPlatform('Web', this)">Web</button>
         <button class="chip" onclick="filterPlatform('Mobile', this)">Mobile</button>
@@ -758,16 +853,16 @@
   </main>
 
   <!-- ============================================================
-       PAGE 2 : PUBLIER UN JEU (VUE DÉDIÉE CRÉATEURS)
+       PAGE 2 : PUBLIER UN JEU
        ============================================================ -->
   <section id="page-publish" class="page-view">
     <div class="panel-card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
         <div>
-          <h2 style="font-size:1.6rem; font-weight:900;">🚀 Page Créateur — Publier un jeu</h2>
+          <h2 style="font-size:1.55rem; font-weight:900;">🚀 Page Créateur — Publier un jeu</h2>
           <p style="color:var(--muted); font-size:0.9rem;">Soumettez votre jeu à la modération. Après validation (Oui), il apparaît sur l'accueil avec le badge <strong>Vérifié</strong>. Commission plateforme : <strong>3 %</strong>.</p>
         </div>
-        <button class="btn btn-glass" onclick="switchPage('store')">← Retour à l'accueil</button>
+        <button class="btn btn-glass" onclick="switchPage('store')">← Jeux</button>
       </div>
 
       <div class="grid-2">
@@ -802,8 +897,8 @@
       </div>
 
       <div class="field">
-        <label>Description du jeu & informations pour les joueurs *</label>
-        <textarea id="pub-desc" class="input" rows="3" placeholder="Décrivez votre jeu, ses modes et la manière dont la clé d'activation s'utilise..."></textarea>
+        <label>Description du jeu *</label>
+        <textarea id="pub-desc" class="input" rows="3" placeholder="Décrivez votre jeu, son gameplay et sa clé d'activation..."></textarea>
       </div>
 
       <div class="split-box">
@@ -828,28 +923,28 @@
   </section>
 
   <!-- ============================================================
-       PAGE 3 : HILAYA PROTECT (ANALYSEUR SÉCURITÉ)
+       PAGE 3 : HILAYA PROTECT
        ============================================================ -->
   <section id="page-protect" class="page-view">
     <div class="panel-card">
-      <h2 style="font-size:1.6rem; font-weight:900; margin-bottom:8px;">🛡️ Hilaya Protect — Analyseur de Fichiers & Paquets</h2>
+      <h2 style="font-size:1.55rem; font-weight:900; margin-bottom:8px;">🛡️ Hilaya Protect — Analyseur Sécurité</h2>
       <p style="color:var(--muted); font-size:0.9rem; line-height:1.55; margin-bottom:18px;">
-        Sélectionnez un fichier local (<code>.zip</code>, <code>.exe</code>, <code>.apk</code>, etc.) ou saisissez un nom/lien d'application pour lancer une analyse de sécurité avant ouverture.
-        <br><small style="color:#67e8f9;">Note technique : pour des raisons de sécurité imposées par les navigateurs, l'analyse porte sur les fichiers/liens soumis ici et non sur la liste des applications installées sur votre appareil.</small>
+        Sélectionnez un fichier ou saisissez un nom/lien d'application pour lancer une analyse avant ouverture.
+        <br><small style="color:#67e8f9;">Note : pour des raisons de sécurité propres aux navigateurs, l'analyse porte sur le fichier ou nom soumis ici et non sur la liste des applications installées sur l'appareil.</small>
       </p>
 
       <div class="grid-2">
         <div class="field">
-          <label>Choisir un fichier à analyser</label>
+          <label>Choisir un fichier</label>
           <input type="file" id="protect-file" class="input" onchange="runProtectScan()" />
         </div>
         <div class="field">
           <label>Ou saisir un nom de fichier / lien / application</label>
-          <input type="text" id="protect-target" class="input" placeholder="Ex: setup-game.exe ou https://..." oninput="runProtectScan()" />
+          <input type="text" id="protect-target" class="input" placeholder="Ex: setup.exe ou https://..." oninput="runProtectScan()" />
         </div>
       </div>
 
-      <button class="btn btn-emerald" onclick="runProtectScan()">🔍 Analyser maintenant</button>
+      <button class="btn btn-emerald" onclick="runProtectScan()">🔍 Analyser</button>
 
       <div id="protect-result" style="margin-top:20px; padding:18px; border-radius:16px; background:rgba(5,8,17,0.7); border:1px solid var(--border); color:var(--muted);">
         En attente d'un fichier ou d'un nom d'application à analyser.
@@ -858,19 +953,18 @@
   </section>
 
   <!-- ============================================================
-       PAGE 4 : PROFIL, LOGO, MOYEN DE PAIEMENT, NOTIFICATIONS & CARTES CADEAUX
+       PAGE 4 : PROFIL, LOGO, MOYEN DE PAIEMENT & CARTES CADEAUX
        ============================================================ -->
   <section id="page-account" class="page-view">
     <div class="grid-2">
-      <!-- Profil & Logo + Moyen de paiement -->
       <div class="panel-card">
-        <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:14px;">👤 Mon Profil & Moyen de Paiement</h3>
+        <h3 style="font-size:1.22rem; font-weight:800; margin-bottom:14px;">👤 Mon Profil & Moyen de Paiement</h3>
 
         <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
-          <div class="avatar-circle" id="profile-avatar-preview" style="width:58px; height:58px; font-size:1.6rem;">👤</div>
+          <div class="profile-orb" id="profile-big-orb" style="width:54px; height:54px; font-size:1.3rem;">H</div>
           <div>
-            <div style="font-weight:800;" id="profile-name-display">Visiteur Hilaya</div>
-            <div style="font-size:0.82rem; color:var(--muted);" id="profile-email-display">Non connecté</div>
+            <div style="font-weight:800;" id="profile-name-txt">Hilaya</div>
+            <div style="font-size:0.82rem; color:var(--muted);" id="profile-email-txt">Non connecté</div>
           </div>
         </div>
 
@@ -879,68 +973,85 @@
         </button>
 
         <div class="field">
-          <label>Pseudo affiché</label>
-          <input type="text" id="prof-username" class="input" placeholder="Votre pseudo" />
+          <label>Nom / Pseudo</label>
+          <input type="text" id="prof-username" class="input" placeholder="Votre nom ou pseudo" />
         </div>
 
         <div class="field">
-          <label>URL d'un logo / image de profil (ou emoji)</label>
-          <input type="text" id="prof-logo" class="input" placeholder="https://.../mon-logo.png ou 🎮" />
+          <label>Logo / image de profil (URL ou 1 lettre / emoji)</label>
+          <input type="text" id="prof-logo" class="input" placeholder="Ex: L ou https://.../logo.png" />
         </div>
 
         <div class="field">
-          <label>Moyen de paiement enregistré (libellé / carte ou PayPal)</label>
+          <label>Moyen de paiement enregistré</label>
           <input type="text" id="prof-payment" class="input" placeholder="Ex: Visa / Revolut •••• 4242 ou PayPal" />
         </div>
 
-        <button class="btn btn-primary" style="width:100%;" onclick="saveProfileData()">Enregistrer mon profil</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="saveProfileData()">Enregistrer</button>
       </div>
 
-      <!-- Cartes Cadeaux & Notifications -->
       <div>
         <div class="panel-card">
-          <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:8px;">🎁 Cartes Cadeaux Hilaya</h3>
+          <h3 style="font-size:1.22rem; font-weight:800; margin-bottom:8px;">🎁 Cartes Cadeaux</h3>
           <p style="color:var(--muted); font-size:0.86rem; margin-bottom:14px;">
-            Activez un code carte cadeau (ex. <code>HILAYA5</code> pour 5,00 € ou <code>HILAYA10</code> pour 10,00 €) pour créditer votre solde et réduire le prix de vos jeux dans le panier.
+            Activez un code carte cadeau (ex. <code>HILAYA5</code> pour 5,00 € ou <code>HILAYA10</code> pour 10,00 €) pour déduire le montant sur votre panier.
           </p>
 
           <div style="display:flex; gap:10px; margin-bottom:12px;">
-            <input type="text" id="giftcard-code" class="input" placeholder="Entrez le code carte cadeau..." />
+            <input type="text" id="giftcard-code" class="input" placeholder="Code carte cadeau..." />
             <button class="btn btn-gold" onclick="redeemGiftCard()">Activer</button>
           </div>
 
           <div style="background:rgba(245, 197, 66, 0.1); border:1px solid rgba(245, 197, 66, 0.35); padding:12px 16px; border-radius:14px; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-size:0.9rem; font-weight:700;">Solde carte cadeau disponible :</span>
-            <strong id="gift-balance-display" style="font-size:1.25rem; color:var(--gold);">0,00 €</strong>
+            <span style="font-size:0.88rem; font-weight:700;">Solde carte cadeau :</span>
+            <strong id="gift-balance-display" style="font-size:1.22rem; color:var(--gold);">0,00 €</strong>
           </div>
         </div>
 
         <div class="panel-card">
-          <h3 style="font-size:1.25rem; font-weight:800; margin-bottom:12px;">🔔 Notifications</h3>
-          <div id="notifications-list" style="display:flex; flex-direction:column; gap:8px; font-size:0.86rem; color:var(--muted);">
-            <div>Aucune notification récente.</div>
-          </div>
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:10px;">📜 Conditions & Règles</h3>
+          <p style="color:var(--muted); font-size:0.85rem; line-height:1.58; margin-bottom:12px;">
+            Jeux vérifiés par modération avant publication, clés d'activation générées après paiement, commission plateforme de <strong>3 %</strong> sur les ventes créateurs et pas de remboursement après livraison d'une clé numérique sauf défaut technique avéré non résolu.
+          </p>
+          <button class="btn btn-glass" onclick="openModal('modal-terms')">Lire les conditions complètes</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       PANIER EN TIROIR PAR-DESSUS LA PAGE
-       ============================================================ -->
+  <!-- Barre de navigation basse style Store -->
+  <nav class="bottom-nav">
+    <button id="bnav-store" class="bnav-item active" onclick="switchPage('store')">
+      <span class="bnav-icon">🎮</span>
+      <span>Jeux</span>
+    </button>
+    <button id="bnav-publish" class="bnav-item" onclick="switchPage('publish')">
+      <span class="bnav-icon">➕</span>
+      <span>Publier</span>
+    </button>
+    <button id="bnav-protect" class="bnav-item" onclick="switchPage('protect')">
+      <span class="bnav-icon">🛡️</span>
+      <span>Protect</span>
+    </button>
+    <button id="bnav-account" class="bnav-item" onclick="switchPage('account')">
+      <span class="bnav-icon">👤</span>
+      <span>Profil</span>
+    </button>
+  </nav>
+
+  <!-- Panier en tiroir -->
   <div id="cart-drawer-backdrop" class="drawer-backdrop" onclick="if(event.target===this) closeCartDrawer()">
     <aside class="cart-drawer">
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
-          <h2 style="font-size:1.35rem; font-weight:900;">🛒 Panier & Clés</h2>
+          <h2 style="font-size:1.32rem; font-weight:900;">🛒 Panier & Clés</h2>
           <button class="close-x" onclick="closeCartDrawer()">×</button>
         </div>
 
         <div id="drawer-items"></div>
 
-        <!-- Analyse des produits pris dans le panier -->
         <div id="drawer-audit" class="audit-box">
-          Ajoutez un jeu pour vérifier la disponibilité de sa clé et le calcul du panier.
+          Ajoutez un jeu pour vérifier la clé et calculer votre total.
         </div>
 
         <div class="field">
@@ -971,11 +1082,20 @@
         <div id="paypal-buttons-box"></div>
       </div>
 
-      <button class="btn btn-glass" style="width:100%; margin-top:14px;" onclick="closeCartDrawer()">Continuer mes achats</button>
+      <button class="btn btn-glass" style="width:100%; margin-top:14px;" onclick="closeCartDrawer()">Fermer le panier</button>
     </aside>
   </div>
 
-  <!-- Modale Paiement Accepté (avec clé générée par HilayaPlayGame) -->
+  <!-- Modale Notifications (ouverte depuis la cloche en haut à droite) -->
+  <div id="modal-notifs" class="modal-backdrop">
+    <div class="modal-card" style="text-align:left;">
+      <button class="close-x" onclick="closeModal('modal-notifs')">×</button>
+      <h3 style="margin-bottom:12px;">🔔 Notifications</h3>
+      <div id="notifications-list" style="display:flex; flex-direction:column; gap:8px; font-size:0.86rem;"></div>
+    </div>
+  </div>
+
+  <!-- Modale Paiement Accepté -->
   <div id="modal-paid-ok" class="modal-backdrop">
     <div class="modal-card">
       <button class="close-x" onclick="closeModal('modal-paid-ok')">×</button>
@@ -998,17 +1118,17 @@
     </div>
   </div>
 
-  <!-- Modale Conditions (CGV & Règles Créateurs) -->
+  <!-- Modale Conditions -->
   <div id="modal-terms" class="modal-backdrop">
-    <div class="modal-card" style="max-width:560px; text-align:left;">
+    <div class="modal-card" style="max-width:550px; text-align:left;">
       <button class="close-x" onclick="closeModal('modal-terms')">×</button>
       <h3 style="color:#67e8f9; margin-bottom:12px;">📜 Conditions Générales — HilayaPlayGame</h3>
       <div style="color:#cbd5e1; font-size:0.86rem; line-height:1.62; display:flex; flex-direction:column; gap:10px;">
-        <p><strong>1. Validation & Badge Vérifié :</strong> Chaque jeu soumis passe par l'espace modération avant d'être publié. Le badge <em>Vérifié</em> indique qu'il a franchi ce contrôle.</p>
-        <p><strong>2. Clés d'activation :</strong> Les clés de jeu sont générées et délivrées par HilayaPlayGame après confirmation du paiement.</p>
-        <p><strong>3. Commission de 3 % :</strong> HilayaPlayGame retient une commission plateforme de <strong>3 %</strong> sur les ventes créateurs, avant reversement selon les modalités convenues.</p>
-        <p><strong>4. Cartes cadeaux :</strong> Les codes cadeaux actifs déduisent leur montant disponible sur le total du panier (sans dépasser le montant dû).</p>
-        <p><strong>5. Remboursements :</strong> Les clés numériques délivrées après achat ne sont pas remboursables sauf défaut technique avéré non résolu.</p>
+        <p><strong>1. Validation & Badge Vérifié :</strong> Chaque jeu soumis passe par l'espace modération avant d'être publié avec le badge <em>Vérifié</em>.</p>
+        <p><strong>2. Clés d'activation :</strong> Les clés sont générées par HilayaPlayGame après confirmation du paiement.</p>
+        <p><strong>3. Commission de 3 % :</strong> HilayaPlayGame prélève <strong>3 %</strong> sur les ventes créateurs.</p>
+        <p><strong>4. Cartes cadeaux :</strong> Les codes actifs déduisent leur montant disponible sur le total du panier.</p>
+        <p><strong>5. Remboursements :</strong> Aucun remboursement après livraison d'une clé numérique, sauf défaut technique avéré non résolu.</p>
       </div>
     </div>
   </div>
@@ -1035,7 +1155,7 @@
         </div>
         <div>
           <div style="font-weight:800; font-size:0.92rem;">Mascotte HilayaPlayGame</div>
-          <div style="font-size:0.73rem; color:var(--emerald);">● Active • Pose-moi tes questions</div>
+          <div style="font-size:0.73rem; color:var(--emerald);">● Active</div>
         </div>
       </div>
       <button class="close-x" onclick="toggleChat()">×</button>
@@ -1043,7 +1163,7 @@
 
     <div id="chat-feed" class="chat-feed">
       <div class="msg-bubble bot">
-        Salut ! Moi c'est la mascotte de <strong>HilayaPlayGame</strong>. Tu peux me demander comment publier un jeu (3 % de commission), activer une carte cadeau, utiliser Hilaya Protect ou discuter de n'importe quel sujet.
+        Salut ! Pose-moi tes questions sur les jeux, la publication créateur (3 %), les cartes cadeaux, Hilaya Protect ou n'importe quel sujet.
       </div>
     </div>
 
@@ -1084,55 +1204,58 @@
     const provider = new GoogleAuthProvider();
     const ADMIN_EMAILS = ["kykylebondi494@gmail.com"];
 
-    // État du store (sans faux jeux pré-remplis)
-    let games = JSON.parse(localStorage.getItem("hpg_v2_games") || "[]");
-    let pendingGames = JSON.parse(localStorage.getItem("hpg_v2_pending") || "[]");
+    let games = JSON.parse(localStorage.getItem("hpg_v3_games") || "[]");
+    let pendingGames = JSON.parse(localStorage.getItem("hpg_v3_pending") || "[]");
     let cart = [];
     let platformFilter = "ALL";
 
-    // Profil & cartes cadeaux
     const GIFT_CODES = {
       "HILAYA5": 5.00,
       "HILAYA10": 10.00,
       "NOEL2026": 3.00
     };
 
-    let userState = JSON.parse(localStorage.getItem("hpg_v2_user") || JSON.stringify({
-      username: "Joueur Hilaya",
+    let userState = JSON.parse(localStorage.getItem("hpg_v3_user") || JSON.stringify({
+      username: "Hilaya",
       email: "",
-      logo: "🎮",
+      logo: "H",
       payment: "",
       giftBalance: 0,
       usedCodes: [],
-      notifications: ["Bienvenue sur HilayaPlayGame ! Testez les codes cadeaux HILAYA5 ou HILAYA10 dans votre profil."]
+      notifications: ["Bienvenue sur HilayaPlayGame ! Codes cadeaux disponibles : HILAYA5 ou HILAYA10."]
     }));
 
     function saveAll() {
-      localStorage.setItem("hpg_v2_games", JSON.stringify(games));
-      localStorage.setItem("hpg_v2_pending", JSON.stringify(pendingGames));
-      localStorage.setItem("hpg_v2_user", JSON.stringify(userState));
+      localStorage.setItem("hpg_v3_games", JSON.stringify(games));
+      localStorage.setItem("hpg_v3_pending", JSON.stringify(pendingGames));
+      localStorage.setItem("hpg_v3_user", JSON.stringify(userState));
       document.getElementById("pending-count").textContent = pendingGames.length;
+      document.getElementById("bell-badge").textContent = userState.notifications.length;
     }
 
     function addNotification(text) {
       userState.notifications.unshift(text);
-      userState.notifications = userState.notifications.slice(0, 10);
+      userState.notifications = userState.notifications.slice(0, 12);
       saveAll();
       renderAccountUI();
     }
 
-    // Navigation par pages
     window.switchPage = (pageId) => {
       document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("bnav-store, #bnav-publish, #bnav-protect, #bnav-account");
+      document.querySelectorAll(".bnav-item").forEach(b => b.classList.remove("active"));
+
       document.getElementById("page-" + pageId).classList.add("active");
-      const tab = document.getElementById("tab-" + pageId);
-      if (tab) tab.classList.add("active");
+      const dtab = document.getElementById("dtab-" + pageId);
+      const bnav = document.getElementById("bnav-" + pageId);
+      if (dtab) dtab.classList.add("active");
+      if (bnav) bnav.classList.add("active");
+
       if (pageId === "store") renderStore();
       if (pageId === "account") renderAccountUI();
     };
 
-    // Catalogue jeux validés
     window.filterPlatform = (plat, btn) => {
       platformFilter = plat;
       document.querySelectorAll(".filter-group .chip").forEach(c => c.classList.remove("active"));
@@ -1152,9 +1275,9 @@
       if (list.length === 0) {
         grid.innerHTML = `
           <div class="empty-store">
-            <h3 style="font-size:1.3rem; margin-bottom:8px;">Aucun jeu publié pour le moment</h3>
-            <p style="color:var(--muted); max-width:480px; margin:0 auto 18px; font-size:0.92rem;">
-              La vitrine n'affiche aucun jeu fictif. Rendez-vous sur <strong>Publier un jeu</strong> pour soumettre un jeu, puis validez-le dans l'espace modération pour le voir apparaître ici.
+            <h3 style="font-size:1.25rem; margin-bottom:8px;">Aucun jeu publié pour le moment</h3>
+            <p style="color:var(--muted); max-width:460px; margin:0 auto 16px; font-size:0.9rem;">
+              Aucun jeu fictif n'est affiché. Publiez un jeu puis validez-le dans la modération pour qu'il apparaisse ici.
             </p>
             <button class="btn btn-primary" onclick="switchPage('publish')">+ Publier un jeu</button>
           </div>
@@ -1167,7 +1290,7 @@
           <div class="game-thumb">
             <span class="badge-plat">${g.platform}</span>
             <span class="badge-verified">✓ Vérifié</span>
-            ${g.logo ? `<img src="${g.logo}" alt="${g.title}" onerror="this.style.display='none'" />` : `<span style="font-size:3.2rem;">🕹️</span>`}
+            ${g.logo ? `<img src="${g.logo}" alt="${g.title}" onerror="this.style.display='none'" />` : `<span style="font-size:3rem;">🕹️</span>`}
           </div>
           <div class="game-content">
             <div>
@@ -1184,7 +1307,6 @@
       `).join("");
     }
 
-    // Page Publier un jeu + calcul 3%
     window.calcCreatorSplit = () => {
       const p = Math.max(0, parseFloat(document.getElementById("pub-price").value) || 0);
       const fee = p * 0.03;
@@ -1207,17 +1329,7 @@
         return showToast("❌ Complétez les champs obligatoires (*)");
       }
 
-      pendingGames.unshift({
-        id: "game_" + Date.now(),
-        title,
-        creator,
-        platform,
-        price,
-        logo,
-        paypal,
-        desc
-      });
-
+      pendingGames.unshift({ id: "g_" + Date.now(), title, creator, platform, price, logo, paypal, desc });
       saveAll();
       renderModQueue();
       addNotification(`Jeu "${title}" envoyé à la modération.`);
@@ -1228,7 +1340,6 @@
       switchPage("store");
     };
 
-    // Modération (Oui / Non)
     function renderModQueue() {
       const box = document.getElementById("mod-queue");
       if (pendingGames.length === 0) {
@@ -1244,8 +1355,8 @@
             <p style="font-size:0.86rem; color:#cbd5e1; margin-top:4px;">${g.desc}</p>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn btn-emerald" onclick="decideGame(${i}, true)">✓ OUI (Publier)</button>
-            <button class="btn btn-danger" onclick="decideGame(${i}, false)">✕ NON (Refuser)</button>
+            <button class="btn btn-emerald" onclick="decideGame(${i}, true)">✓ OUI</button>
+            <button class="btn btn-danger" onclick="decideGame(${i}, false)">✕ NON</button>
           </div>
         </div>
       `).join("");
@@ -1259,9 +1370,9 @@
       if (accepted) {
         games.unshift(item);
         addNotification(`Jeu "${item.title}" validé et publié avec badge Vérifié.`);
-        showToast(`✅ "${item.title}" est publié !`);
+        showToast(`✅ "${item.title}" publié !`);
       } else {
-        addNotification(`Jeu "${item.title}" refusé par la modération.`);
+        addNotification(`Jeu "${item.title}" refusé.`);
         showToast(`❌ "${item.title}" refusé.`);
       }
 
@@ -1285,7 +1396,6 @@
       }
     };
 
-    // Hilaya Protect (Analyseur de fichiers / liens / noms)
     window.runProtectScan = () => {
       const fileInput = document.getElementById("protect-file");
       const textInput = document.getElementById("protect-target").value.trim();
@@ -1311,48 +1421,30 @@
 
       if (hasSuspiciousWord) {
         box.style.borderColor = "rgba(239,68,68,0.6)";
-        box.innerHTML = `
-          <div style="color:#f87171; font-weight:800; font-size:1.05rem; margin-bottom:6px;">⚠️ ALERTE HILAYA PROTECT — RISQUE ÉLEVÉ</div>
-          <div style="font-size:0.88rem; color:#e2e8f0;">Cible analysée : <strong>${targetName}${sizeText}</strong></div>
-          <p style="font-size:0.86rem; color:#fca5a5; margin-top:6px;">Mot-clé à risque détecté (ex. crack/triche/outil non officiel). Évitez d'exécuter ce fichier.</p>
-        `;
+        box.innerHTML = `<div style="color:#f87171; font-weight:800; margin-bottom:4px;">⚠️ ALERTE HILAYA PROTECT — RISQUE ÉLEVÉ</div><div>Cible : <strong>${targetName}${sizeText}</strong></div><p style="font-size:0.85rem; color:#fca5a5; margin-top:4px;">Mot-clé à risque détecté. Évitez d'ouvrir ce fichier.</p>`;
       } else if (hasRiskyExt) {
         box.style.borderColor = "rgba(245,197,66,0.6)";
-        box.innerHTML = `
-          <div style="color:var(--gold); font-weight:800; font-size:1.05rem; margin-bottom:6px;">🛡️ HILAYA PROTECT — EXÉCUTABLE / PAQUET À VÉRIFIER</div>
-          <div style="font-size:0.88rem; color:#e2e8f0;">Cible analysée : <strong>${targetName}${sizeText}</strong></div>
-          <p style="font-size:0.86rem; color:#fde68a; margin-top:6px;">Type exécutable détecté. Vérifiez l'origine exacte du créateur et scannez avec votre antivirus local avant lancement.</p>
-        `;
+        box.innerHTML = `<div style="color:var(--gold); font-weight:800; margin-bottom:4px;">🛡️ HILAYA PROTECT — EXÉCUTABLE À VÉRIFIER</div><div>Cible : <strong>${targetName}${sizeText}</strong></div><p style="font-size:0.85rem; color:#fde68a; margin-top:4px;">Format exécutable détecté. Vérifiez la source avant exécution.</p>`;
       } else {
         box.style.borderColor = "rgba(16,185,129,0.5)";
-        box.innerHTML = `
-          <div style="color:var(--emerald); font-weight:800; font-size:1.05rem; margin-bottom:6px;">✓ HILAYA PROTECT — AUCUN SIGNAL SUSPECT DÉTECTÉ</div>
-          <div style="font-size:0.88rem; color:#e2e8f0;">Cible analysée : <strong>${targetName}${sizeText}</strong></div>
-          <p style="font-size:0.86rem; color:#a7f3d0; margin-top:6px;">Structure et nom conformes sans indicateur suspect connu.</p>
-        `;
+        box.innerHTML = `<div style="color:var(--emerald); font-weight:800; margin-bottom:4px;">✓ HILAYA PROTECT — AUCUN SIGNAL SUSPECT</div><div>Cible : <strong>${targetName}${sizeText}</strong></div><p style="font-size:0.85rem; color:#a7f3d0; margin-top:4px;">Aucun indicateur suspect détecté.</p>`;
       }
     };
 
-    // Profil & Cartes Cadeaux
     function renderAccountUI() {
-      document.getElementById("header-username").textContent = userState.username;
-      document.getElementById("profile-name-display").textContent = userState.username;
-      document.getElementById("profile-email-display").textContent = userState.email || "Compte local / invité";
-      document.getElementById("prof-username").value = userState.username;
-      document.getElementById("prof-logo").value = userState.logo;
-      document.getElementById("prof-payment").value = userState.payment;
+      const displayLabel = (userState.logo || userState.username || "H").trim();
+      const initialOrLogo = displayLabel.startsWith("http://") || displayLabel.startsWith("https://")
+        ? `<img src="${displayLabel}" alt="Profil" onerror="this.parentElement.textContent='H'" />`
+        : displayLabel.charAt(0).toUpperCase() || "H";
+
+      document.getElementById("top-profile-orb").innerHTML = initialOrLogo;
+      document.getElementById("profile-big-orb").innerHTML = initialOrLogo;
+      document.getElementById("profile-name-txt").textContent = userState.username || "Hilaya";
+      document.getElementById("profile-email-txt").textContent = userState.email || "Non connecté";
+      document.getElementById("prof-username").value = userState.username || "";
+      document.getElementById("prof-logo").value = userState.logo || "";
+      document.getElementById("prof-payment").value = userState.payment || "";
       document.getElementById("gift-balance-display").textContent = Number(userState.giftBalance).toFixed(2).replace(".", ",") + " €";
-
-      const setAvatarContent = (el) => {
-        if (userState.logo && (userState.logo.startsWith("http://") || userState.logo.startsWith("https://"))) {
-          el.innerHTML = `<img src="${userState.logo}" alt="Logo" onerror="this.parentElement.textContent='🎮'" />`;
-        } else {
-          el.textContent = userState.logo || "🎮";
-        }
-      };
-
-      setAvatarContent(document.getElementById("header-avatar"));
-      setAvatarContent(document.getElementById("profile-avatar-preview"));
 
       const notifBox = document.getElementById("notifications-list");
       notifBox.innerHTML = userState.notifications.map(n => `
@@ -1361,12 +1453,12 @@
     }
 
     window.saveProfileData = () => {
-      userState.username = document.getElementById("prof-username").value.trim() || "Joueur Hilaya";
-      userState.logo = document.getElementById("prof-logo").value.trim() || "🎮";
+      userState.username = document.getElementById("prof-username").value.trim() || "Hilaya";
+      userState.logo = document.getElementById("prof-logo").value.trim() || userState.username.charAt(0).toUpperCase();
       userState.payment = document.getElementById("prof-payment").value.trim();
       saveAll();
       renderAccountUI();
-      addNotification("Profil et préférences mis à jour.");
+      addNotification("Profil et moyen de paiement enregistrés.");
       showToast("✓ Profil enregistré");
     };
 
@@ -1393,7 +1485,6 @@
       document.getElementById("drawer-gift-input").value = "";
     };
 
-    // Panier en tiroir par-dessus la page + analyse produits + déduction carte cadeau
     window.openCartDrawer = () => {
       updateCartDrawer();
       document.getElementById("cart-drawer-backdrop").classList.add("open");
@@ -1445,9 +1536,7 @@
           </div>
         `).join("");
 
-        auditBox.innerHTML = `
-          <strong>Analyse du panier :</strong> ${cart.length} jeu(x) vérifié(s) • Clé d'activation HilayaPlayGame prête à être générée après paiement.
-        `;
+        auditBox.innerHTML = `<strong>Analyse du panier :</strong> ${cart.length} jeu(x) prêt(s) • Clé HilayaPlayGame générée dès validation.`;
       }
 
       const { subtotal, deduction, total } = getCartSummary();
@@ -1486,7 +1575,7 @@
 
       if (cart.length === 0) return;
       if (!email || !email.includes("@")) {
-        box.innerHTML = `<p style="color:var(--gold); font-size:0.85rem; text-align:center;">Saisissez votre e-mail pour afficher les options de paiement.</p>`;
+        box.innerHTML = `<p style="color:var(--gold); font-size:0.85rem; text-align:center;">Saisissez votre e-mail pour afficher le paiement.</p>`;
         return;
       }
 
@@ -1530,12 +1619,12 @@
 
     window.finalizeOrder = finalizeOrder;
 
-    // Connexion Google
     onAuthStateChanged(auth, (user) => {
       if (user) {
         userState.email = user.email;
-        if (!userState.username || userState.username === "Joueur Hilaya") {
+        if (!userState.username || userState.username === "Hilaya") {
           userState.username = user.displayName || user.email.split("@")[0];
+          userState.logo = userState.username.charAt(0).toUpperCase();
         }
         saveAll();
         renderAccountUI();
@@ -1555,7 +1644,6 @@
       }
     };
 
-    // Mascotte IA Noire Animée
     window.movePupils = (input) => {
       const shift = Math.min(2.5, Math.max(-2.5, (input.value.length / 26) * 5 - 2.5));
       document.getElementById("p-left").style.transform = `translate(${shift}px, 2px)`;
@@ -1600,14 +1688,14 @@
       setTimeout(() => {
         dots.remove();
         const q = text.toLowerCase();
-        let reply = "Je peux t'aider sur <strong>HilayaPlayGame</strong> : publier un jeu (3 % de commission), activer une carte cadeau (ex. <code>HILAYA5</code>), lancer <strong>Hilaya Protect</strong> ou discuter librement.";
+        let reply = "Je peux t'aider sur <strong>HilayaPlayGame</strong> : publier un jeu (3 % de commission), activer une carte cadeau (ex. <code>HILAYA5</code>), utiliser Hilaya Protect ou discuter librement.";
 
         if (q.includes("3%") || q.includes("3 %") || q.includes("créateur") || q.includes("publier")) {
-          reply = "Sur la page <strong>Publier un jeu</strong>, tu proposes ton jeu à la modération. Une fois validé (Oui), il apparaît sur l'accueil et HilayaPlayGame applique une commission de <strong>3 %</strong>.";
+          reply = "Sur la page <strong>Publier</strong>, tu proposes ton jeu à la modération. Une fois validé (Oui), il apparaît sur l'accueil et HilayaPlayGame prélève une commission de <strong>3 %</strong>.";
         } else if (q.includes("carte") || q.includes("cadeau") || q.includes("solde")) {
-          reply = "Dans <strong>Cartes & Profil</strong> (ou directement dans le panier), active un code carte cadeau comme <code>HILAYA5</code> ou <code>HILAYA10</code> pour réduire le total à payer.";
+          reply = "Dans <strong>Profil</strong> (ou dans le panier), active un code cadeau comme <code>HILAYA5</code> ou <code>HILAYA10</code> pour réduire le total à payer.";
         } else if (q.includes("protect") || q.includes("virus") || q.includes("dangereuse") || q.includes("analyse")) {
-          reply = "<strong>Hilaya Protect</strong> analyse le fichier, le lien ou le nom de paquet soumis pour repérer des extensions ou mots-clés suspects avant ouverture.";
+          reply = "<strong>Hilaya Protect</strong> analyse le fichier, le lien ou le nom soumis pour repérer des extensions ou mots-clés suspects avant ouverture.";
         } else if (q.includes("rembourse")) {
           reply = "Selon nos conditions, les clés numériques délivrées après achat ne sont pas remboursables sauf défaut technique avéré non résolu.";
         }
@@ -1627,7 +1715,6 @@
       setTimeout(() => { t.style.display = "none"; }, 3000);
     }
 
-    // Initialisation
     saveAll();
     calcCreatorSplit();
     renderStore();
